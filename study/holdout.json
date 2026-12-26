@@ -1,0 +1,3424 @@
+{
+  "benchmark": "quiet-engine-synthetic-timing",
+  "synthetic": true,
+  "scope": "Software timing on an invented signal. Not evidence about people, cameras, the SDK or any benefit.",
+  "truth": "Scheduled interval from the end of the fall to the start of the next rise, on the physical clock, fixed before the engine runs.",
+  "set": "holdout",
+  "rule": "settled",
+  "settings": {
+    "casesPerScenario": 20,
+    "taps": 4,
+    "scoredSecondsPerCase": 60,
+    "tickSeconds": 0.025,
+    "nearSeconds": 0.2,
+    "metronomeAim": 0.12
+  },
+  "parameters": {
+    "seed": 905213,
+    "period": [
+      2.6,
+      7.4
+    ],
+    "spread": [
+      0.015,
+      0.06
+    ],
+    "looseSpread": [
+      0.08,
+      0.15
+    ],
+    "rise": [
+      0.2,
+      0.34
+    ],
+    "rest": [
+      0.26,
+      0.48
+    ],
+    "shortRest": [
+      0.08,
+      0.18
+    ],
+    "bend": [
+      1.2,
+      2.8
+    ],
+    "depth": 0.11,
+    "rate": [
+      12,
+      36
+    ],
+    "sparseRate": [
+      7,
+      11
+    ],
+    "packet": [
+      0.13,
+      0.27
+    ],
+    "sparsePacket": [
+      0.4,
+      0.75
+    ],
+    "delay": [
+      0.15,
+      0.7
+    ],
+    "traceLag": [
+      0,
+      0.45
+    ],
+    "noise": [
+      0.01,
+      0.04
+    ],
+    "drift": [
+      0.03,
+      0.14
+    ],
+    "tapBias": [
+      -0.1,
+      0.3
+    ],
+    "tapJitter": [
+      0.06,
+      0.18
+    ],
+    "lost": 0.08,
+    "late": 0.1,
+    "twice": 0.06,
+    "extraDelay": [
+      0.15,
+      2
+    ],
+    "faultStart": [
+      10,
+      19
+    ],
+    "fault": {
+      "outage": [
+        3,
+        18
+      ],
+      "pauses": [
+        14,
+        30
+      ],
+      "abrupt": [
+        9,
+        15
+      ],
+      "erratic": [
+        20,
+        32
+      ],
+      "flat-mid": [
+        9,
+        32
+      ],
+      "unstable": [
+        9,
+        32
+      ],
+      "artifact": [
+        6,
+        28
+      ]
+    },
+    "hold": [
+      3,
+      11
+    ],
+    "faster": [
+      0.65,
+      0.8
+    ],
+    "slower": [
+      1.25,
+      1.55
+    ],
+    "erratic": [
+      1.7,
+      10
+    ]
+  },
+  "scenarios": {
+    "regular": "small cycle-to-cycle variation",
+    "variable": "larger cycle-to-cycle variation",
+    "short-rest": "very little rest in each cycle",
+    "sparse": "low sample rate in large packets",
+    "packets": "late, repeated and lost packets throughout",
+    "outage": "no packets for a while",
+    "pauses": "long holds at the top or at rest",
+    "abrupt": "sudden lasting change of tempo, size and baseline",
+    "erratic": "cycle lengths that cannot be predicted",
+    "flat-start": "trace never shows the movement",
+    "flat-mid": "trace freezes for a while",
+    "unstable": "bursts of garbage flagged as unstable",
+    "artifact": "large false movement flagged as stable",
+    "random-taps": "taps unrelated to rest"
+  },
+  "all": {
+    "cases": 280,
+    "calibration": {
+      "ok": {
+        "n": 230,
+        "of": 280,
+        "rate": 0.8214
+      },
+      "outcomes": {
+        "ok": 230,
+        "ambiguous": 17,
+        "unmatched": 22,
+        "scattered": 11
+      },
+      "polarityRight": {
+        "n": 228,
+        "of": 230,
+        "rate": 0.9913
+      },
+      "polarityWrong": {
+        "n": 2,
+        "of": 230,
+        "rate": 0.0087
+      },
+      "casesTappedBeforeAppWouldAccept": 10
+    },
+    "silence": {
+      "casesWithoutCue": {
+        "n": 52,
+        "of": 280,
+        "rate": 0.1857
+      },
+      "restsWithoutCue": {
+        "n": 1512,
+        "of": 3472,
+        "rate": 0.4355
+      },
+      "secondsByStatus": {
+        "uncalibrated": 3044.875,
+        "ready": 10520.6,
+        "lost": 1193.2,
+        "short": 364.025,
+        "learning": 856.15,
+        "irregular": 821.825
+      }
+    },
+    "scoredSeconds": 16800,
+    "faultSeconds": 5007.8612,
+    "restShareOfTime": 0.3694,
+    "engine": {
+      "cues": 2329,
+      "inRest": {
+        "n": 2166,
+        "of": 2329,
+        "rate": 0.93
+      },
+      "inRestByChance": 0.3591,
+      "nearRest": {
+        "n": 2252,
+        "of": 2329,
+        "rate": 0.9669
+      },
+      "nearRestByChance": 0.4496,
+      "wrong": {
+        "fall": 87,
+        "rise": 76,
+        "top": 0
+      },
+      "wrongPerMinute": 0.5821,
+      "restsCued": {
+        "n": 1960,
+        "of": 3472,
+        "rate": 0.5645
+      },
+      "wholeToneInRest": {
+        "n": 2060,
+        "of": 2329,
+        "rate": 0.8845
+      },
+      "duringFault": {
+        "cues": 202,
+        "wrong": {
+          "n": 63,
+          "of": 202,
+          "rate": 0.3119
+        },
+        "cuesPerMinute": 2.4202
+      },
+      "secondsAfterRestStart": {
+        "p10": 0.1603,
+        "p50": 0.5303,
+        "p90": 0.9337
+      }
+    },
+    "fixed": {
+      "cues": 3514,
+      "inRest": {
+        "n": 1930,
+        "of": 3514,
+        "rate": 0.5492
+      },
+      "inRestByChance": 0.3688,
+      "nearRest": {
+        "n": 2270,
+        "of": 3514,
+        "rate": 0.646
+      },
+      "nearRestByChance": 0.4621,
+      "wrong": {
+        "fall": 871,
+        "rise": 664,
+        "top": 49
+      },
+      "wrongPerMinute": 5.6571,
+      "restsCued": {
+        "n": 1875,
+        "of": 3472,
+        "rate": 0.54
+      },
+      "duringFault": {
+        "cues": 1071,
+        "wrong": {
+          "n": 529,
+          "of": 1071,
+          "rate": 0.4939
+        },
+        "cuesPerMinute": 12.8318
+      },
+      "secondsAfterRestStart": {
+        "p10": -1.2071,
+        "p50": 0.4734,
+        "p90": 1.6634
+      }
+    },
+    "fixedWhileReady": {
+      "cues": 2124,
+      "inRest": {
+        "n": 1216,
+        "of": 2124,
+        "rate": 0.5725
+      },
+      "inRestByChance": 0.3575,
+      "nearRest": {
+        "n": 1413,
+        "of": 2124,
+        "rate": 0.6653
+      },
+      "nearRestByChance": 0.4491,
+      "wrong": {
+        "fall": 505,
+        "rise": 400,
+        "top": 3
+      },
+      "wrongPerMinute": 3.2429,
+      "restsCued": {
+        "n": 1192,
+        "of": 3472,
+        "rate": 0.3433
+      },
+      "duringFault": {
+        "cues": 223,
+        "wrong": {
+          "n": 116,
+          "of": 223,
+          "rate": 0.5202
+        },
+        "cuesPerMinute": 2.6718
+      },
+      "secondsAfterRestStart": {
+        "p10": -1.0315,
+        "p50": 0.513,
+        "p90": 1.5555
+      }
+    }
+  },
+  "byCondition": {
+    "unfaulted": {
+      "cases": 100,
+      "calibration": {
+        "ok": {
+          "n": 93,
+          "of": 100,
+          "rate": 0.93
+        },
+        "outcomes": {
+          "ok": 93,
+          "ambiguous": 5,
+          "unmatched": 2
+        },
+        "polarityRight": {
+          "n": 92,
+          "of": 93,
+          "rate": 0.9892
+        },
+        "polarityWrong": {
+          "n": 1,
+          "of": 93,
+          "rate": 0.0108
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 8,
+          "of": 100,
+          "rate": 0.08
+        },
+        "restsWithoutCue": {
+          "n": 263,
+          "of": 1266,
+          "rate": 0.2077
+        },
+        "secondsByStatus": {
+          "uncalibrated": 452.725,
+          "ready": 5454.175,
+          "lost": 28.95,
+          "short": 64.45
+        }
+      },
+      "scoredSeconds": 6000,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.3427,
+      "engine": {
+        "cues": 1167,
+        "inRest": {
+          "n": 1085,
+          "of": 1167,
+          "rate": 0.9297
+        },
+        "inRestByChance": 0.3323,
+        "nearRest": {
+          "n": 1152,
+          "of": 1167,
+          "rate": 0.9871
+        },
+        "nearRestByChance": 0.4229,
+        "wrong": {
+          "fall": 42,
+          "rise": 40,
+          "top": 0
+        },
+        "wrongPerMinute": 0.82,
+        "restsCued": {
+          "n": 1003,
+          "of": 1266,
+          "rate": 0.7923
+        },
+        "wholeToneInRest": {
+          "n": 1005,
+          "of": 1167,
+          "rate": 0.8612
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1568,
+          "p50": 0.5261,
+          "p90": 0.9193
+        }
+      },
+      "fixed": {
+        "cues": 1260,
+        "inRest": {
+          "n": 673,
+          "of": 1260,
+          "rate": 0.5341
+        },
+        "inRestByChance": 0.3378,
+        "nearRest": {
+          "n": 798,
+          "of": 1260,
+          "rate": 0.6333
+        },
+        "nearRestByChance": 0.4337,
+        "wrong": {
+          "fall": 314,
+          "rise": 273,
+          "top": 0
+        },
+        "wrongPerMinute": 5.87,
+        "restsCued": {
+          "n": 667,
+          "of": 1266,
+          "rate": 0.5269
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.0122,
+          "p50": 0.5195,
+          "p90": 1.4566
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 1110,
+        "inRest": {
+          "n": 591,
+          "of": 1110,
+          "rate": 0.5324
+        },
+        "inRestByChance": 0.331,
+        "nearRest": {
+          "n": 695,
+          "of": 1110,
+          "rate": 0.6261
+        },
+        "nearRestByChance": 0.4232,
+        "wrong": {
+          "fall": 281,
+          "rise": 238,
+          "top": 0
+        },
+        "wrongPerMinute": 5.19,
+        "restsCued": {
+          "n": 585,
+          "of": 1266,
+          "rate": 0.4621
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9839,
+          "p50": 0.5641,
+          "p90": 1.5006
+        }
+      }
+    },
+    "faulted": {
+      "cases": 180,
+      "calibration": {
+        "ok": {
+          "n": 137,
+          "of": 180,
+          "rate": 0.7611
+        },
+        "outcomes": {
+          "ok": 137,
+          "ambiguous": 12,
+          "unmatched": 20,
+          "scattered": 11
+        },
+        "polarityRight": {
+          "n": 136,
+          "of": 137,
+          "rate": 0.9927
+        },
+        "polarityWrong": {
+          "n": 1,
+          "of": 137,
+          "rate": 0.0073
+        },
+        "casesTappedBeforeAppWouldAccept": 10
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 44,
+          "of": 180,
+          "rate": 0.2444
+        },
+        "restsWithoutCue": {
+          "n": 1249,
+          "of": 2206,
+          "rate": 0.5662
+        },
+        "secondsByStatus": {
+          "uncalibrated": 2592.15,
+          "ready": 5066.425,
+          "lost": 1164.25,
+          "learning": 856.15,
+          "irregular": 821.825,
+          "short": 299.575
+        }
+      },
+      "scoredSeconds": 10800,
+      "faultSeconds": 5007.8612,
+      "restShareOfTime": 0.3841,
+      "engine": {
+        "cues": 1162,
+        "inRest": {
+          "n": 1081,
+          "of": 1162,
+          "rate": 0.9303
+        },
+        "inRestByChance": 0.386,
+        "nearRest": {
+          "n": 1100,
+          "of": 1162,
+          "rate": 0.9466
+        },
+        "nearRestByChance": 0.4764,
+        "wrong": {
+          "fall": 45,
+          "rise": 36,
+          "top": 0
+        },
+        "wrongPerMinute": 0.45,
+        "restsCued": {
+          "n": 957,
+          "of": 2206,
+          "rate": 0.4338
+        },
+        "wholeToneInRest": {
+          "n": 1055,
+          "of": 1162,
+          "rate": 0.9079
+        },
+        "duringFault": {
+          "cues": 202,
+          "wrong": {
+            "n": 63,
+            "of": 202,
+            "rate": 0.3119
+          },
+          "cuesPerMinute": 2.4202
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1674,
+          "p50": 0.5391,
+          "p90": 0.9396
+        }
+      },
+      "fixed": {
+        "cues": 2254,
+        "inRest": {
+          "n": 1257,
+          "of": 2254,
+          "rate": 0.5577
+        },
+        "inRestByChance": 0.3861,
+        "nearRest": {
+          "n": 1472,
+          "of": 2254,
+          "rate": 0.6531
+        },
+        "nearRestByChance": 0.4779,
+        "wrong": {
+          "fall": 557,
+          "rise": 391,
+          "top": 49
+        },
+        "wrongPerMinute": 5.5389,
+        "restsCued": {
+          "n": 1208,
+          "of": 2206,
+          "rate": 0.5476
+        },
+        "duringFault": {
+          "cues": 1071,
+          "wrong": {
+            "n": 529,
+            "of": 1071,
+            "rate": 0.4939
+          },
+          "cuesPerMinute": 12.8318
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.2961,
+          "p50": 0.4371,
+          "p90": 1.7674
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 1014,
+        "inRest": {
+          "n": 625,
+          "of": 1014,
+          "rate": 0.6164
+        },
+        "inRestByChance": 0.3865,
+        "nearRest": {
+          "n": 718,
+          "of": 1014,
+          "rate": 0.7081
+        },
+        "nearRestByChance": 0.4774,
+        "wrong": {
+          "fall": 224,
+          "rise": 162,
+          "top": 3
+        },
+        "wrongPerMinute": 2.1611,
+        "restsCued": {
+          "n": 607,
+          "of": 2206,
+          "rate": 0.2752
+        },
+        "duringFault": {
+          "cues": 223,
+          "wrong": {
+            "n": 116,
+            "of": 223,
+            "rate": 0.5202
+          },
+          "cuesPerMinute": 2.6718
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.0946,
+          "p50": 0.444,
+          "p90": 1.6315
+        }
+      }
+    }
+  },
+  "byTrace": {
+    "upright": {
+      "cases": 140,
+      "calibration": {
+        "ok": {
+          "n": 116,
+          "of": 140,
+          "rate": 0.8286
+        },
+        "outcomes": {
+          "ok": 116,
+          "ambiguous": 8,
+          "unmatched": 11,
+          "scattered": 5
+        },
+        "polarityRight": {
+          "n": 114,
+          "of": 116,
+          "rate": 0.9828
+        },
+        "polarityWrong": {
+          "n": 2,
+          "of": 116,
+          "rate": 0.0172
+        },
+        "casesTappedBeforeAppWouldAccept": 6
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 26,
+          "of": 140,
+          "rate": 0.1857
+        },
+        "restsWithoutCue": {
+          "n": 810,
+          "of": 1762,
+          "rate": 0.4597
+        },
+        "secondsByStatus": {
+          "uncalibrated": 1463.325,
+          "ready": 5076.475,
+          "lost": 644.975,
+          "short": 302.975,
+          "learning": 406.125,
+          "irregular": 506.45
+        }
+      },
+      "scoredSeconds": 8400,
+      "faultSeconds": 2546.3845,
+      "restShareOfTime": 0.3747,
+      "engine": {
+        "cues": 1150,
+        "inRest": {
+          "n": 1058,
+          "of": 1150,
+          "rate": 0.92
+        },
+        "inRestByChance": 0.3617,
+        "nearRest": {
+          "n": 1115,
+          "of": 1150,
+          "rate": 0.9696
+        },
+        "nearRestByChance": 0.454,
+        "wrong": {
+          "fall": 51,
+          "rise": 41,
+          "top": 0
+        },
+        "wrongPerMinute": 0.6571,
+        "restsCued": {
+          "n": 952,
+          "of": 1762,
+          "rate": 0.5403
+        },
+        "wholeToneInRest": {
+          "n": 1007,
+          "of": 1150,
+          "rate": 0.8757
+        },
+        "duringFault": {
+          "cues": 76,
+          "wrong": {
+            "n": 24,
+            "of": 76,
+            "rate": 0.3158
+          },
+          "cuesPerMinute": 1.7908
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1334,
+          "p50": 0.514,
+          "p90": 0.9248
+        }
+      },
+      "fixed": {
+        "cues": 1775,
+        "inRest": {
+          "n": 931,
+          "of": 1775,
+          "rate": 0.5245
+        },
+        "inRestByChance": 0.3719,
+        "nearRest": {
+          "n": 1096,
+          "of": 1775,
+          "rate": 0.6175
+        },
+        "nearRestByChance": 0.4658,
+        "wrong": {
+          "fall": 457,
+          "rise": 366,
+          "top": 21
+        },
+        "wrongPerMinute": 6.0286,
+        "restsCued": {
+          "n": 907,
+          "of": 1762,
+          "rate": 0.5148
+        },
+        "duringFault": {
+          "cues": 548,
+          "wrong": {
+            "n": 277,
+            "of": 548,
+            "rate": 0.5055
+          },
+          "cuesPerMinute": 12.9124
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.278,
+          "p50": 0.4795,
+          "p90": 1.7907
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 1054,
+        "inRest": {
+          "n": 583,
+          "of": 1054,
+          "rate": 0.5531
+        },
+        "inRestByChance": 0.3593,
+        "nearRest": {
+          "n": 676,
+          "of": 1054,
+          "rate": 0.6414
+        },
+        "nearRestByChance": 0.4532,
+        "wrong": {
+          "fall": 263,
+          "rise": 208,
+          "top": 0
+        },
+        "wrongPerMinute": 3.3643,
+        "restsCued": {
+          "n": 571,
+          "of": 1762,
+          "rate": 0.3241
+        },
+        "duringFault": {
+          "cues": 92,
+          "wrong": {
+            "n": 43,
+            "of": 92,
+            "rate": 0.4674
+          },
+          "cuesPerMinute": 2.1678
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.1037,
+          "p50": 0.5101,
+          "p90": 1.6578
+        }
+      }
+    },
+    "inverted": {
+      "cases": 140,
+      "calibration": {
+        "ok": {
+          "n": 114,
+          "of": 140,
+          "rate": 0.8143
+        },
+        "outcomes": {
+          "ok": 114,
+          "ambiguous": 9,
+          "unmatched": 11,
+          "scattered": 6
+        },
+        "polarityRight": {
+          "n": 114,
+          "of": 114,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 114,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 4
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 26,
+          "of": 140,
+          "rate": 0.1857
+        },
+        "restsWithoutCue": {
+          "n": 702,
+          "of": 1710,
+          "rate": 0.4105
+        },
+        "secondsByStatus": {
+          "uncalibrated": 1581.55,
+          "ready": 5444.125,
+          "lost": 548.225,
+          "learning": 450.025,
+          "irregular": 315.375,
+          "short": 61.05
+        }
+      },
+      "scoredSeconds": 8400,
+      "faultSeconds": 2461.4767,
+      "restShareOfTime": 0.364,
+      "engine": {
+        "cues": 1179,
+        "inRest": {
+          "n": 1108,
+          "of": 1179,
+          "rate": 0.9398
+        },
+        "inRestByChance": 0.3565,
+        "nearRest": {
+          "n": 1137,
+          "of": 1179,
+          "rate": 0.9644
+        },
+        "nearRestByChance": 0.4453,
+        "wrong": {
+          "fall": 36,
+          "rise": 35,
+          "top": 0
+        },
+        "wrongPerMinute": 0.5071,
+        "restsCued": {
+          "n": 1008,
+          "of": 1710,
+          "rate": 0.5895
+        },
+        "wholeToneInRest": {
+          "n": 1053,
+          "of": 1179,
+          "rate": 0.8931
+        },
+        "duringFault": {
+          "cues": 126,
+          "wrong": {
+            "n": 39,
+            "of": 126,
+            "rate": 0.3095
+          },
+          "cuesPerMinute": 3.0713
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1876,
+          "p50": 0.5444,
+          "p90": 0.9368
+        }
+      },
+      "fixed": {
+        "cues": 1739,
+        "inRest": {
+          "n": 999,
+          "of": 1739,
+          "rate": 0.5745
+        },
+        "inRestByChance": 0.3656,
+        "nearRest": {
+          "n": 1174,
+          "of": 1739,
+          "rate": 0.6751
+        },
+        "nearRestByChance": 0.4582,
+        "wrong": {
+          "fall": 414,
+          "rise": 298,
+          "top": 28
+        },
+        "wrongPerMinute": 5.2857,
+        "restsCued": {
+          "n": 968,
+          "of": 1710,
+          "rate": 0.5661
+        },
+        "duringFault": {
+          "cues": 523,
+          "wrong": {
+            "n": 252,
+            "of": 523,
+            "rate": 0.4818
+          },
+          "cuesPerMinute": 12.7484
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.1329,
+          "p50": 0.4607,
+          "p90": 1.524
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 1070,
+        "inRest": {
+          "n": 633,
+          "of": 1070,
+          "rate": 0.5916
+        },
+        "inRestByChance": 0.3557,
+        "nearRest": {
+          "n": 737,
+          "of": 1070,
+          "rate": 0.6888
+        },
+        "nearRestByChance": 0.445,
+        "wrong": {
+          "fall": 242,
+          "rise": 192,
+          "top": 3
+        },
+        "wrongPerMinute": 3.1214,
+        "restsCued": {
+          "n": 621,
+          "of": 1710,
+          "rate": 0.3632
+        },
+        "duringFault": {
+          "cues": 131,
+          "wrong": {
+            "n": 73,
+            "of": 131,
+            "rate": 0.5573
+          },
+          "cuesPerMinute": 3.1932
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9848,
+          "p50": 0.5166,
+          "p90": 1.4889
+        }
+      }
+    }
+  },
+  "byScenario": {
+    "regular": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95
+        },
+        "outcomes": {
+          "ok": 19,
+          "ambiguous": 1
+        },
+        "polarityRight": {
+          "n": 19,
+          "of": 19,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 19,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05
+        },
+        "restsWithoutCue": {
+          "n": 20,
+          "of": 248,
+          "rate": 0.0806
+        },
+        "secondsByStatus": {
+          "uncalibrated": 61.175,
+          "ready": 1138.025,
+          "lost": 0.875
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.3886,
+      "engine": {
+        "cues": 249,
+        "inRest": {
+          "n": 249,
+          "of": 249,
+          "rate": 1
+        },
+        "inRestByChance": 0.3858,
+        "nearRest": {
+          "n": 249,
+          "of": 249,
+          "rate": 1
+        },
+        "nearRestByChance": 0.4768,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 228,
+          "of": 248,
+          "rate": 0.9194
+        },
+        "wholeToneInRest": {
+          "n": 249,
+          "of": 249,
+          "rate": 1
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.3316,
+          "p50": 0.6463,
+          "p90": 0.89
+        }
+      },
+      "fixed": {
+        "cues": 248,
+        "inRest": {
+          "n": 170,
+          "of": 248,
+          "rate": 0.6855
+        },
+        "inRestByChance": 0.3897,
+        "nearRest": {
+          "n": 185,
+          "of": 248,
+          "rate": 0.746
+        },
+        "nearRestByChance": 0.4842,
+        "wrong": {
+          "fall": 57,
+          "rise": 21,
+          "top": 0
+        },
+        "wrongPerMinute": 3.9,
+        "restsCued": {
+          "n": 170,
+          "of": 248,
+          "rate": 0.6855
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8342,
+          "p50": 0.5833,
+          "p90": 1.3287
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 229,
+        "inRest": {
+          "n": 155,
+          "of": 229,
+          "rate": 0.6769
+        },
+        "inRestByChance": 0.385,
+        "nearRest": {
+          "n": 168,
+          "of": 229,
+          "rate": 0.7336
+        },
+        "nearRestByChance": 0.477,
+        "wrong": {
+          "fall": 53,
+          "rise": 21,
+          "top": 0
+        },
+        "wrongPerMinute": 3.7,
+        "restsCued": {
+          "n": 155,
+          "of": 248,
+          "rate": 0.625
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9476,
+          "p50": 0.666,
+          "p90": 1.3666
+        }
+      }
+    },
+    "variable": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 18,
+          "of": 20,
+          "rate": 0.9
+        },
+        "outcomes": {
+          "ok": 18,
+          "ambiguous": 2
+        },
+        "polarityRight": {
+          "n": 18,
+          "of": 18,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 18,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 2,
+          "of": 20,
+          "rate": 0.1
+        },
+        "restsWithoutCue": {
+          "n": 39,
+          "of": 225,
+          "rate": 0.1733
+        },
+        "secondsByStatus": {
+          "uncalibrated": 120.7,
+          "ready": 1076.425,
+          "lost": 2.925
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.3854,
+      "engine": {
+        "cues": 207,
+        "inRest": {
+          "n": 205,
+          "of": 207,
+          "rate": 0.9903
+        },
+        "inRestByChance": 0.3888,
+        "nearRest": {
+          "n": 207,
+          "of": 207,
+          "rate": 1
+        },
+        "nearRestByChance": 0.4641,
+        "wrong": {
+          "fall": 2,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0.1,
+        "restsCued": {
+          "n": 186,
+          "of": 225,
+          "rate": 0.8267
+        },
+        "wholeToneInRest": {
+          "n": 199,
+          "of": 207,
+          "rate": 0.9614
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.2712,
+          "p50": 0.6353,
+          "p90": 1.1634
+        }
+      },
+      "fixed": {
+        "cues": 227,
+        "inRest": {
+          "n": 110,
+          "of": 227,
+          "rate": 0.4846
+        },
+        "inRestByChance": 0.3793,
+        "nearRest": {
+          "n": 130,
+          "of": 227,
+          "rate": 0.5727
+        },
+        "nearRestByChance": 0.463,
+        "wrong": {
+          "fall": 60,
+          "rise": 57,
+          "top": 0
+        },
+        "wrongPerMinute": 5.85,
+        "restsCued": {
+          "n": 108,
+          "of": 225,
+          "rate": 0.48
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.6047,
+          "p50": 0.3403,
+          "p90": 2.0146
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 188,
+        "inRest": {
+          "n": 93,
+          "of": 188,
+          "rate": 0.4947
+        },
+        "inRestByChance": 0.3889,
+        "nearRest": {
+          "n": 106,
+          "of": 188,
+          "rate": 0.5638
+        },
+        "nearRestByChance": 0.4639,
+        "wrong": {
+          "fall": 50,
+          "rise": 45,
+          "top": 0
+        },
+        "wrongPerMinute": 4.75,
+        "restsCued": {
+          "n": 91,
+          "of": 225,
+          "rate": 0.4044
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.7813,
+          "p50": 0.4946,
+          "p90": 2.0894
+        }
+      }
+    },
+    "short-rest": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "outcomes": {
+          "ok": 20
+        },
+        "polarityRight": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "restsWithoutCue": {
+          "n": 84,
+          "of": 267,
+          "rate": 0.3146
+        },
+        "secondsByStatus": {
+          "uncalibrated": 5.775,
+          "ready": 1173.975,
+          "lost": 13.9,
+          "short": 6.4
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.1304,
+      "engine": {
+        "cues": 267,
+        "inRest": {
+          "n": 196,
+          "of": 267,
+          "rate": 0.7341
+        },
+        "inRestByChance": 0.1301,
+        "nearRest": {
+          "n": 252,
+          "of": 267,
+          "rate": 0.9438
+        },
+        "nearRestByChance": 0.2284,
+        "wrong": {
+          "fall": 31,
+          "rise": 40,
+          "top": 0
+        },
+        "wrongPerMinute": 3.55,
+        "restsCued": {
+          "n": 183,
+          "of": 267,
+          "rate": 0.6854
+        },
+        "wholeToneInRest": {
+          "n": 126,
+          "of": 267,
+          "rate": 0.4719
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.015,
+          "p50": 0.3314,
+          "p90": 0.6803
+        }
+      },
+      "fixed": {
+        "cues": 261,
+        "inRest": {
+          "n": 71,
+          "of": 261,
+          "rate": 0.272
+        },
+        "inRestByChance": 0.1302,
+        "nearRest": {
+          "n": 104,
+          "of": 261,
+          "rate": 0.3985
+        },
+        "nearRestByChance": 0.231,
+        "wrong": {
+          "fall": 65,
+          "rise": 125,
+          "top": 0
+        },
+        "wrongPerMinute": 9.5,
+        "restsCued": {
+          "n": 71,
+          "of": 267,
+          "rate": 0.2659
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8235,
+          "p50": 0.6803,
+          "p90": 1.3613
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 259,
+        "inRest": {
+          "n": 71,
+          "of": 259,
+          "rate": 0.2741
+        },
+        "inRestByChance": 0.1304,
+        "nearRest": {
+          "n": 104,
+          "of": 259,
+          "rate": 0.4015
+        },
+        "nearRestByChance": 0.231,
+        "wrong": {
+          "fall": 64,
+          "rise": 124,
+          "top": 0
+        },
+        "wrongPerMinute": 9.4,
+        "restsCued": {
+          "n": 71,
+          "of": 267,
+          "rate": 0.2659
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8468,
+          "p50": 0.6801,
+          "p90": 1.3613
+        }
+      }
+    },
+    "sparse": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 18,
+          "of": 20,
+          "rate": 0.9
+        },
+        "outcomes": {
+          "ok": 18,
+          "ambiguous": 2
+        },
+        "polarityRight": {
+          "n": 17,
+          "of": 18,
+          "rate": 0.9444
+        },
+        "polarityWrong": {
+          "n": 1,
+          "of": 18,
+          "rate": 0.0556
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 3,
+          "of": 20,
+          "rate": 0.15
+        },
+        "restsWithoutCue": {
+          "n": 77,
+          "of": 275,
+          "rate": 0.28
+        },
+        "secondsByStatus": {
+          "uncalibrated": 126.975,
+          "ready": 1007.775,
+          "lost": 7.275,
+          "short": 58.05
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.4096,
+      "engine": {
+        "cues": 217,
+        "inRest": {
+          "n": 216,
+          "of": 217,
+          "rate": 0.9954
+        },
+        "inRestByChance": 0.4073,
+        "nearRest": {
+          "n": 217,
+          "of": 217,
+          "rate": 1
+        },
+        "nearRestByChance": 0.5022,
+        "wrong": {
+          "fall": 1,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0.05,
+        "restsCued": {
+          "n": 198,
+          "of": 275,
+          "rate": 0.72
+        },
+        "wholeToneInRest": {
+          "n": 216,
+          "of": 217,
+          "rate": 0.9954
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.2541,
+          "p50": 0.542,
+          "p90": 0.9409
+        }
+      },
+      "fixed": {
+        "cues": 278,
+        "inRest": {
+          "n": 168,
+          "of": 278,
+          "rate": 0.6043
+        },
+        "inRestByChance": 0.4021,
+        "nearRest": {
+          "n": 196,
+          "of": 278,
+          "rate": 0.705
+        },
+        "nearRestByChance": 0.5065,
+        "wrong": {
+          "fall": 61,
+          "rise": 49,
+          "top": 0
+        },
+        "wrongPerMinute": 5.5,
+        "restsCued": {
+          "n": 164,
+          "of": 275,
+          "rate": 0.5964
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8559,
+          "p50": 0.6556,
+          "p90": 1.5995
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 222,
+        "inRest": {
+          "n": 142,
+          "of": 222,
+          "rate": 0.6396
+        },
+        "inRestByChance": 0.4057,
+        "nearRest": {
+          "n": 161,
+          "of": 222,
+          "rate": 0.7252
+        },
+        "nearRestByChance": 0.5034,
+        "wrong": {
+          "fall": 46,
+          "rise": 34,
+          "top": 0
+        },
+        "wrongPerMinute": 4,
+        "restsCued": {
+          "n": 138,
+          "of": 275,
+          "rate": 0.5018
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.7696,
+          "p50": 0.7269,
+          "p90": 1.5995
+        }
+      }
+    },
+    "packets": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 18,
+          "of": 20,
+          "rate": 0.9
+        },
+        "outcomes": {
+          "ok": 18,
+          "unmatched": 2
+        },
+        "polarityRight": {
+          "n": 18,
+          "of": 18,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 18,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 2,
+          "of": 20,
+          "rate": 0.1
+        },
+        "restsWithoutCue": {
+          "n": 43,
+          "of": 251,
+          "rate": 0.1713
+        },
+        "secondsByStatus": {
+          "uncalibrated": 138.1,
+          "ready": 1057.975,
+          "lost": 3.975
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 0,
+      "restShareOfTime": 0.3997,
+      "engine": {
+        "cues": 227,
+        "inRest": {
+          "n": 219,
+          "of": 227,
+          "rate": 0.9648
+        },
+        "inRestByChance": 0.3882,
+        "nearRest": {
+          "n": 227,
+          "of": 227,
+          "rate": 1
+        },
+        "nearRestByChance": 0.4793,
+        "wrong": {
+          "fall": 8,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0.4,
+        "restsCued": {
+          "n": 208,
+          "of": 251,
+          "rate": 0.8287
+        },
+        "wholeToneInRest": {
+          "n": 215,
+          "of": 227,
+          "rate": 0.9471
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1792,
+          "p50": 0.5011,
+          "p90": 0.9071
+        }
+      },
+      "fixed": {
+        "cues": 246,
+        "inRest": {
+          "n": 154,
+          "of": 246,
+          "rate": 0.626
+        },
+        "inRestByChance": 0.3949,
+        "nearRest": {
+          "n": 183,
+          "of": 246,
+          "rate": 0.7439
+        },
+        "nearRestByChance": 0.4889,
+        "wrong": {
+          "fall": 71,
+          "rise": 21,
+          "top": 0
+        },
+        "wrongPerMinute": 4.6,
+        "restsCued": {
+          "n": 154,
+          "of": 251,
+          "rate": 0.6135
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9572,
+          "p50": 0.2807,
+          "p90": 1.0743
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 212,
+        "inRest": {
+          "n": 130,
+          "of": 212,
+          "rate": 0.6132
+        },
+        "inRestByChance": 0.3882,
+        "nearRest": {
+          "n": 156,
+          "of": 212,
+          "rate": 0.7358
+        },
+        "nearRestByChance": 0.4799,
+        "wrong": {
+          "fall": 68,
+          "rise": 14,
+          "top": 0
+        },
+        "wrongPerMinute": 4.1,
+        "restsCued": {
+          "n": 130,
+          "of": 251,
+          "rate": 0.5179
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": null
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9151,
+          "p50": 0.2464,
+          "p90": 1.0743
+        }
+      }
+    },
+    "outage": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95
+        },
+        "outcomes": {
+          "ok": 19,
+          "ambiguous": 1
+        },
+        "polarityRight": {
+          "n": 19,
+          "of": 19,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 19,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05
+        },
+        "restsWithoutCue": {
+          "n": 126,
+          "of": 248,
+          "rate": 0.5081
+        },
+        "secondsByStatus": {
+          "uncalibrated": 60.95,
+          "ready": 579.3,
+          "lost": 190.05,
+          "learning": 369.725
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 213.6624,
+      "restShareOfTime": 0.3721,
+      "engine": {
+        "cues": 140,
+        "inRest": {
+          "n": 140,
+          "of": 140,
+          "rate": 1
+        },
+        "inRestByChance": 0.3759,
+        "nearRest": {
+          "n": 140,
+          "of": 140,
+          "rate": 1
+        },
+        "nearRestByChance": 0.4694,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 122,
+          "of": 248,
+          "rate": 0.4919
+        },
+        "wholeToneInRest": {
+          "n": 137,
+          "of": 140,
+          "rate": 0.9786
+        },
+        "duringFault": {
+          "cues": 4,
+          "wrong": {
+            "n": 0,
+            "of": 4,
+            "rate": 0
+          },
+          "cuesPerMinute": 1.1233
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.259,
+          "p50": 0.4891,
+          "p90": 0.9368
+        }
+      },
+      "fixed": {
+        "cues": 245,
+        "inRest": {
+          "n": 136,
+          "of": 245,
+          "rate": 0.5551
+        },
+        "inRestByChance": 0.3753,
+        "nearRest": {
+          "n": 173,
+          "of": 245,
+          "rate": 0.7061
+        },
+        "nearRestByChance": 0.4694,
+        "wrong": {
+          "fall": 62,
+          "rise": 47,
+          "top": 0
+        },
+        "wrongPerMinute": 5.45,
+        "restsCued": {
+          "n": 134,
+          "of": 248,
+          "rate": 0.5403
+        },
+        "duringFault": {
+          "cues": 48,
+          "wrong": {
+            "n": 22,
+            "of": 48,
+            "rate": 0.4583
+          },
+          "cuesPerMinute": 13.4792
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.9508,
+          "p50": 0.6223,
+          "p90": 1.7515
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 112,
+        "inRest": {
+          "n": 65,
+          "of": 112,
+          "rate": 0.5804
+        },
+        "inRestByChance": 0.3769,
+        "nearRest": {
+          "n": 82,
+          "of": 112,
+          "rate": 0.7321
+        },
+        "nearRestByChance": 0.4726,
+        "wrong": {
+          "fall": 30,
+          "rise": 17,
+          "top": 0
+        },
+        "wrongPerMinute": 2.35,
+        "restsCued": {
+          "n": 63,
+          "of": 248,
+          "rate": 0.254
+        },
+        "duringFault": {
+          "cues": 1,
+          "wrong": {
+            "n": 0,
+            "of": 1,
+            "rate": 0
+          },
+          "cuesPerMinute": 0.2808
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.7299,
+          "p50": 0.4468,
+          "p90": 1.7688
+        }
+      }
+    },
+    "pauses": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 18,
+          "of": 20,
+          "rate": 0.9
+        },
+        "outcomes": {
+          "ok": 18,
+          "ambiguous": 2
+        },
+        "polarityRight": {
+          "n": 18,
+          "of": 18,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 18,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 2,
+          "of": 20,
+          "rate": 0.1
+        },
+        "restsWithoutCue": {
+          "n": 68,
+          "of": 205,
+          "rate": 0.3317
+        },
+        "secondsByStatus": {
+          "uncalibrated": 121.125,
+          "ready": 660.275,
+          "lost": 250.75,
+          "irregular": 167.925
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 546.5574,
+      "restShareOfTime": 0.4255,
+      "engine": {
+        "cues": 156,
+        "inRest": {
+          "n": 153,
+          "of": 156,
+          "rate": 0.9808
+        },
+        "inRestByChance": 0.4319,
+        "nearRest": {
+          "n": 155,
+          "of": 156,
+          "rate": 0.9936
+        },
+        "nearRestByChance": 0.5058,
+        "wrong": {
+          "fall": 3,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0.15,
+        "restsCued": {
+          "n": 137,
+          "of": 205,
+          "rate": 0.6683
+        },
+        "wholeToneInRest": {
+          "n": 153,
+          "of": 156,
+          "rate": 0.9808
+        },
+        "duringFault": {
+          "cues": 18,
+          "wrong": {
+            "n": 2,
+            "of": 18,
+            "rate": 0.1111
+          },
+          "cuesPerMinute": 1.976
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1187,
+          "p50": 0.4826,
+          "p90": 0.8741
+        }
+      },
+      "fixed": {
+        "cues": 293,
+        "inRest": {
+          "n": 157,
+          "of": 293,
+          "rate": 0.5358
+        },
+        "inRestByChance": 0.4201,
+        "nearRest": {
+          "n": 184,
+          "of": 293,
+          "rate": 0.628
+        },
+        "nearRestByChance": 0.4987,
+        "wrong": {
+          "fall": 41,
+          "rise": 46,
+          "top": 49
+        },
+        "wrongPerMinute": 6.8,
+        "restsCued": {
+          "n": 124,
+          "of": 205,
+          "rate": 0.6049
+        },
+        "duringFault": {
+          "cues": 138,
+          "wrong": {
+            "n": 77,
+            "of": 138,
+            "rate": 0.558
+          },
+          "cuesPerMinute": 15.1494
+        },
+        "secondsAfterRestStart": {
+          "p10": -2.1782,
+          "p50": 0.562,
+          "p90": 5.0889
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 144,
+        "inRest": {
+          "n": 103,
+          "of": 144,
+          "rate": 0.7153
+        },
+        "inRestByChance": 0.4328,
+        "nearRest": {
+          "n": 119,
+          "of": 144,
+          "rate": 0.8264
+        },
+        "nearRestByChance": 0.507,
+        "wrong": {
+          "fall": 14,
+          "rise": 24,
+          "top": 3
+        },
+        "wrongPerMinute": 2.05,
+        "restsCued": {
+          "n": 97,
+          "of": 205,
+          "rate": 0.4732
+        },
+        "duringFault": {
+          "cues": 32,
+          "wrong": {
+            "n": 9,
+            "of": 32,
+            "rate": 0.2813
+          },
+          "cuesPerMinute": 3.5129
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.2085,
+          "p50": 0.7408,
+          "p90": 2.1455
+        }
+      }
+    },
+    "abrupt": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95
+        },
+        "outcomes": {
+          "ok": 19,
+          "ambiguous": 1
+        },
+        "polarityRight": {
+          "n": 19,
+          "of": 19,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 19,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05
+        },
+        "restsWithoutCue": {
+          "n": 86,
+          "of": 253,
+          "rate": 0.3399
+        },
+        "secondsByStatus": {
+          "uncalibrated": 61.025,
+          "ready": 965.475,
+          "lost": 101.9,
+          "irregular": 71.65
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 244.3738,
+      "restShareOfTime": 0.3778,
+      "engine": {
+        "cues": 206,
+        "inRest": {
+          "n": 183,
+          "of": 206,
+          "rate": 0.8883
+        },
+        "inRestByChance": 0.3724,
+        "nearRest": {
+          "n": 193,
+          "of": 206,
+          "rate": 0.9369
+        },
+        "nearRestByChance": 0.4628,
+        "wrong": {
+          "fall": 12,
+          "rise": 11,
+          "top": 0
+        },
+        "wrongPerMinute": 1.15,
+        "restsCued": {
+          "n": 167,
+          "of": 253,
+          "rate": 0.6601
+        },
+        "wholeToneInRest": {
+          "n": 168,
+          "of": 206,
+          "rate": 0.8155
+        },
+        "duringFault": {
+          "cues": 28,
+          "wrong": {
+            "n": 14,
+            "of": 28,
+            "rate": 0.5
+          },
+          "cuesPerMinute": 6.8747
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.1555,
+          "p50": 0.5875,
+          "p90": 1.2074
+        }
+      },
+      "fixed": {
+        "cues": 219,
+        "inRest": {
+          "n": 115,
+          "of": 219,
+          "rate": 0.5251
+        },
+        "inRestByChance": 0.3831,
+        "nearRest": {
+          "n": 128,
+          "of": 219,
+          "rate": 0.5845
+        },
+        "nearRestByChance": 0.4766,
+        "wrong": {
+          "fall": 55,
+          "rise": 49,
+          "top": 0
+        },
+        "wrongPerMinute": 5.2,
+        "restsCued": {
+          "n": 114,
+          "of": 253,
+          "rate": 0.4506
+        },
+        "duringFault": {
+          "cues": 40,
+          "wrong": {
+            "n": 27,
+            "of": 40,
+            "rate": 0.675
+          },
+          "cuesPerMinute": 9.821
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.7144,
+          "p50": 0.3405,
+          "p90": 1.6255
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 170,
+        "inRest": {
+          "n": 96,
+          "of": 170,
+          "rate": 0.5647
+        },
+        "inRestByChance": 0.372,
+        "nearRest": {
+          "n": 107,
+          "of": 170,
+          "rate": 0.6294
+        },
+        "nearRestByChance": 0.4597,
+        "wrong": {
+          "fall": 39,
+          "rise": 35,
+          "top": 0
+        },
+        "wrongPerMinute": 3.7,
+        "restsCued": {
+          "n": 95,
+          "of": 253,
+          "rate": 0.3755
+        },
+        "duringFault": {
+          "cues": 26,
+          "wrong": {
+            "n": 18,
+            "of": 26,
+            "rate": 0.6923
+          },
+          "cuesPerMinute": 6.3837
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.7144,
+          "p50": 0.4077,
+          "p90": 1.6255
+        }
+      }
+    },
+    "erratic": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 19,
+          "of": 20,
+          "rate": 0.95
+        },
+        "outcomes": {
+          "ok": 19,
+          "ambiguous": 1
+        },
+        "polarityRight": {
+          "n": 19,
+          "of": 19,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 19,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 1,
+          "of": 20,
+          "rate": 0.05
+        },
+        "restsWithoutCue": {
+          "n": 125,
+          "of": 242,
+          "rate": 0.5165
+        },
+        "secondsByStatus": {
+          "uncalibrated": 60.975,
+          "ready": 745.2,
+          "irregular": 363.275,
+          "lost": 30.575
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 483.11,
+      "restShareOfTime": 0.378,
+      "engine": {
+        "cues": 166,
+        "inRest": {
+          "n": 134,
+          "of": 166,
+          "rate": 0.8072
+        },
+        "inRestByChance": 0.3722,
+        "nearRest": {
+          "n": 139,
+          "of": 166,
+          "rate": 0.8373
+        },
+        "nearRestByChance": 0.4589,
+        "wrong": {
+          "fall": 17,
+          "rise": 15,
+          "top": 0
+        },
+        "wrongPerMinute": 1.6,
+        "restsCued": {
+          "n": 117,
+          "of": 242,
+          "rate": 0.4835
+        },
+        "wholeToneInRest": {
+          "n": 128,
+          "of": 166,
+          "rate": 0.7711
+        },
+        "duringFault": {
+          "cues": 49,
+          "wrong": {
+            "n": 30,
+            "of": 49,
+            "rate": 0.6122
+          },
+          "cuesPerMinute": 6.0856
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.5494,
+          "p50": 0.5361,
+          "p90": 0.8852
+        }
+      },
+      "fixed": {
+        "cues": 237,
+        "inRest": {
+          "n": 131,
+          "of": 237,
+          "rate": 0.5527
+        },
+        "inRestByChance": 0.3765,
+        "nearRest": {
+          "n": 148,
+          "of": 237,
+          "rate": 0.6245
+        },
+        "nearRestByChance": 0.4642,
+        "wrong": {
+          "fall": 58,
+          "rise": 48,
+          "top": 0
+        },
+        "wrongPerMinute": 5.3,
+        "restsCued": {
+          "n": 129,
+          "of": 242,
+          "rate": 0.5331
+        },
+        "duringFault": {
+          "cues": 98,
+          "wrong": {
+            "n": 60,
+            "of": 98,
+            "rate": 0.6122
+          },
+          "cuesPerMinute": 12.1711
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.5716,
+          "p50": 0.2705,
+          "p90": 1.7582
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 147,
+        "inRest": {
+          "n": 94,
+          "of": 147,
+          "rate": 0.6395
+        },
+        "inRestByChance": 0.3705,
+        "nearRest": {
+          "n": 100,
+          "of": 147,
+          "rate": 0.6803
+        },
+        "nearRestByChance": 0.4581,
+        "wrong": {
+          "fall": 29,
+          "rise": 24,
+          "top": 0
+        },
+        "wrongPerMinute": 2.65,
+        "restsCued": {
+          "n": 93,
+          "of": 242,
+          "rate": 0.3843
+        },
+        "duringFault": {
+          "cues": 53,
+          "wrong": {
+            "n": 34,
+            "of": 53,
+            "rate": 0.6415
+          },
+          "cuesPerMinute": 6.5824
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.2189,
+          "p50": 0.3354,
+          "p90": 1.4997
+        }
+      }
+    },
+    "flat-start": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "outcomes": {
+          "unmatched": 20
+        },
+        "polarityRight": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "casesTappedBeforeAppWouldAccept": 10
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "restsWithoutCue": {
+          "n": 256,
+          "of": 256,
+          "rate": 1
+        },
+        "secondsByStatus": {
+          "uncalibrated": 1200.025
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 1200,
+      "restShareOfTime": 0.3779,
+      "engine": {
+        "cues": 0,
+        "inRest": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "inRestByChance": null,
+        "nearRest": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "nearRestByChance": null,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 0,
+          "of": 256,
+          "rate": 0
+        },
+        "wholeToneInRest": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": 0
+        },
+        "secondsAfterRestStart": {
+          "p10": null,
+          "p50": null,
+          "p90": null
+        }
+      },
+      "fixed": {
+        "cues": 254,
+        "inRest": {
+          "n": 157,
+          "of": 254,
+          "rate": 0.6181
+        },
+        "inRestByChance": 0.3811,
+        "nearRest": {
+          "n": 180,
+          "of": 254,
+          "rate": 0.7087
+        },
+        "nearRestByChance": 0.4779,
+        "wrong": {
+          "fall": 61,
+          "rise": 36,
+          "top": 0
+        },
+        "wrongPerMinute": 4.85,
+        "restsCued": {
+          "n": 156,
+          "of": 256,
+          "rate": 0.6094
+        },
+        "duringFault": {
+          "cues": 254,
+          "wrong": {
+            "n": 97,
+            "of": 254,
+            "rate": 0.3819
+          },
+          "cuesPerMinute": 12.7
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.105,
+          "p50": 0.424,
+          "p90": 1.3201
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 0,
+        "inRest": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "inRestByChance": null,
+        "nearRest": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "nearRestByChance": null,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 0,
+          "of": 256,
+          "rate": 0
+        },
+        "duringFault": {
+          "cues": 0,
+          "wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "cuesPerMinute": 0
+        },
+        "secondsAfterRestStart": {
+          "p10": null,
+          "p50": null,
+          "p90": null
+        }
+      }
+    },
+    "flat-mid": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "outcomes": {
+          "ok": 20
+        },
+        "polarityRight": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "restsWithoutCue": {
+          "n": 84,
+          "of": 231,
+          "rate": 0.3636
+        },
+        "secondsByStatus": {
+          "uncalibrated": 1.025,
+          "ready": 861.55,
+          "lost": 311.35,
+          "irregular": 26.15
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 399.7484,
+      "restShareOfTime": 0.3825,
+      "engine": {
+        "cues": 177,
+        "inRest": {
+          "n": 169,
+          "of": 177,
+          "rate": 0.9548
+        },
+        "inRestByChance": 0.3847,
+        "nearRest": {
+          "n": 170,
+          "of": 177,
+          "rate": 0.9605
+        },
+        "nearRestByChance": 0.471,
+        "wrong": {
+          "fall": 4,
+          "rise": 4,
+          "top": 0
+        },
+        "wrongPerMinute": 0.4,
+        "restsCued": {
+          "n": 147,
+          "of": 231,
+          "rate": 0.6364
+        },
+        "wholeToneInRest": {
+          "n": 168,
+          "of": 177,
+          "rate": 0.9492
+        },
+        "duringFault": {
+          "cues": 12,
+          "wrong": {
+            "n": 3,
+            "of": 12,
+            "rate": 0.25
+          },
+          "cuesPerMinute": 1.8011
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.2984,
+          "p50": 0.5806,
+          "p90": 0.9256
+        }
+      },
+      "fixed": {
+        "cues": 234,
+        "inRest": {
+          "n": 140,
+          "of": 234,
+          "rate": 0.5983
+        },
+        "inRestByChance": 0.3888,
+        "nearRest": {
+          "n": 170,
+          "of": 234,
+          "rate": 0.7265
+        },
+        "nearRestByChance": 0.4762,
+        "wrong": {
+          "fall": 56,
+          "rise": 38,
+          "top": 0
+        },
+        "wrongPerMinute": 4.7,
+        "restsCued": {
+          "n": 137,
+          "of": 231,
+          "rate": 0.5931
+        },
+        "duringFault": {
+          "cues": 85,
+          "wrong": {
+            "n": 29,
+            "of": 85,
+            "rate": 0.3412
+          },
+          "cuesPerMinute": 12.758
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8233,
+          "p50": 0.5415,
+          "p90": 1.7855
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 166,
+        "inRest": {
+          "n": 103,
+          "of": 166,
+          "rate": 0.6205
+        },
+        "inRestByChance": 0.3874,
+        "nearRest": {
+          "n": 119,
+          "of": 166,
+          "rate": 0.7169
+        },
+        "nearRestByChance": 0.474,
+        "wrong": {
+          "fall": 38,
+          "rise": 25,
+          "top": 0
+        },
+        "wrongPerMinute": 3.15,
+        "restsCued": {
+          "n": 100,
+          "of": 231,
+          "rate": 0.4329
+        },
+        "duringFault": {
+          "cues": 25,
+          "wrong": {
+            "n": 4,
+            "of": 25,
+            "rate": 0.16
+          },
+          "cuesPerMinute": 3.7524
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.8883,
+          "p50": 0.5287,
+          "p90": 1.7995
+        }
+      }
+    },
+    "unstable": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "outcomes": {
+          "ok": 20
+        },
+        "polarityRight": {
+          "n": 20,
+          "of": 20,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 0,
+          "of": 20,
+          "rate": 0
+        },
+        "restsWithoutCue": {
+          "n": 143,
+          "of": 225,
+          "rate": 0.6356
+        },
+        "secondsByStatus": {
+          "uncalibrated": 0.775,
+          "ready": 443,
+          "lost": 269.825,
+          "learning": 486.425
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 402.1593,
+      "restShareOfTime": 0.3895,
+      "engine": {
+        "cues": 104,
+        "inRest": {
+          "n": 104,
+          "of": 104,
+          "rate": 1
+        },
+        "inRestByChance": 0.3945,
+        "nearRest": {
+          "n": 104,
+          "of": 104,
+          "rate": 1
+        },
+        "nearRestByChance": 0.4783,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 82,
+          "of": 225,
+          "rate": 0.3644
+        },
+        "wholeToneInRest": {
+          "n": 103,
+          "of": 104,
+          "rate": 0.9904
+        },
+        "duringFault": {
+          "cues": 2,
+          "wrong": {
+            "n": 0,
+            "of": 2,
+            "rate": 0
+          },
+          "cuesPerMinute": 0.2984
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.2801,
+          "p50": 0.5835,
+          "p90": 0.9078
+        }
+      },
+      "fixed": {
+        "cues": 229,
+        "inRest": {
+          "n": 147,
+          "of": 229,
+          "rate": 0.6419
+        },
+        "inRestByChance": 0.3908,
+        "nearRest": {
+          "n": 165,
+          "of": 229,
+          "rate": 0.7205
+        },
+        "nearRestByChance": 0.4739,
+        "wrong": {
+          "fall": 65,
+          "rise": 17,
+          "top": 0
+        },
+        "wrongPerMinute": 4.1,
+        "restsCued": {
+          "n": 141,
+          "of": 225,
+          "rate": 0.6267
+        },
+        "duringFault": {
+          "cues": 84,
+          "wrong": {
+            "n": 36,
+            "of": 84,
+            "rate": 0.4286
+          },
+          "cuesPerMinute": 12.5323
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.3038,
+          "p50": 0.4868,
+          "p90": 1.5288
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 79,
+        "inRest": {
+          "n": 59,
+          "of": 79,
+          "rate": 0.7468
+        },
+        "inRestByChance": 0.3951,
+        "nearRest": {
+          "n": 69,
+          "of": 79,
+          "rate": 0.8734
+        },
+        "nearRestByChance": 0.4803,
+        "wrong": {
+          "fall": 16,
+          "rise": 4,
+          "top": 0
+        },
+        "wrongPerMinute": 1,
+        "restsCued": {
+          "n": 54,
+          "of": 225,
+          "rate": 0.24
+        },
+        "duringFault": {
+          "cues": 2,
+          "wrong": {
+            "n": 2,
+            "of": 2,
+            "rate": 1
+          },
+          "cuesPerMinute": 0.2984
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.3601,
+          "p50": 0.4371,
+          "p90": 1.4889
+        }
+      }
+    },
+    "artifact": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 17,
+          "of": 20,
+          "rate": 0.85
+        },
+        "outcomes": {
+          "ambiguous": 3,
+          "ok": 17
+        },
+        "polarityRight": {
+          "n": 17,
+          "of": 17,
+          "rate": 1
+        },
+        "polarityWrong": {
+          "n": 0,
+          "of": 17,
+          "rate": 0
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 3,
+          "of": 20,
+          "rate": 0.15
+        },
+        "restsWithoutCue": {
+          "n": 171,
+          "of": 305,
+          "rate": 0.5607
+        },
+        "secondsByStatus": {
+          "uncalibrated": 182.55,
+          "ready": 574.325,
+          "irregular": 192.825,
+          "short": 240.575,
+          "lost": 9.8
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 318.25,
+      "restShareOfTime": 0.3708,
+      "engine": {
+        "cues": 161,
+        "inRest": {
+          "n": 146,
+          "of": 161,
+          "rate": 0.9068
+        },
+        "inRestByChance": 0.3663,
+        "nearRest": {
+          "n": 147,
+          "of": 161,
+          "rate": 0.913
+        },
+        "nearRestByChance": 0.4801,
+        "wrong": {
+          "fall": 9,
+          "rise": 6,
+          "top": 0
+        },
+        "wrongPerMinute": 0.75,
+        "restsCued": {
+          "n": 134,
+          "of": 305,
+          "rate": 0.4393
+        },
+        "wholeToneInRest": {
+          "n": 146,
+          "of": 161,
+          "rate": 0.9068
+        },
+        "duringFault": {
+          "cues": 37,
+          "wrong": {
+            "n": 14,
+            "of": 37,
+            "rate": 0.3784
+          },
+          "cuesPerMinute": 6.9756
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.0633,
+          "p50": 0.4185,
+          "p90": 0.7366
+        }
+      },
+      "fixed": {
+        "cues": 302,
+        "inRest": {
+          "n": 182,
+          "of": 302,
+          "rate": 0.6026
+        },
+        "inRestByChance": 0.3725,
+        "nearRest": {
+          "n": 210,
+          "of": 302,
+          "rate": 0.6954
+        },
+        "nearRestByChance": 0.4847,
+        "wrong": {
+          "fall": 76,
+          "rise": 44,
+          "top": 0
+        },
+        "wrongPerMinute": 6,
+        "restsCued": {
+          "n": 182,
+          "of": 305,
+          "rate": 0.5967
+        },
+        "duringFault": {
+          "cues": 83,
+          "wrong": {
+            "n": 32,
+            "of": 83,
+            "rate": 0.3855
+          },
+          "cuesPerMinute": 15.6481
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.7074,
+          "p50": 0.4688,
+          "p90": 1.6342
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 148,
+        "inRest": {
+          "n": 92,
+          "of": 148,
+          "rate": 0.6216
+        },
+        "inRestByChance": 0.3644,
+        "nearRest": {
+          "n": 106,
+          "of": 148,
+          "rate": 0.7162
+        },
+        "nearRestByChance": 0.4802,
+        "wrong": {
+          "fall": 36,
+          "rise": 20,
+          "top": 0
+        },
+        "wrongPerMinute": 2.8,
+        "restsCued": {
+          "n": 92,
+          "of": 305,
+          "rate": 0.3016
+        },
+        "duringFault": {
+          "cues": 36,
+          "wrong": {
+            "n": 14,
+            "of": 36,
+            "rate": 0.3889
+          },
+          "cuesPerMinute": 6.7871
+        },
+        "secondsAfterRestStart": {
+          "p10": -0.6807,
+          "p50": 0.4156,
+          "p90": 1.4296
+        }
+      }
+    },
+    "random-taps": {
+      "cases": 20,
+      "calibration": {
+        "ok": {
+          "n": 5,
+          "of": 20,
+          "rate": 0.25
+        },
+        "outcomes": {
+          "scattered": 11,
+          "ok": 5,
+          "ambiguous": 4
+        },
+        "polarityRight": {
+          "n": 4,
+          "of": 5,
+          "rate": 0.8
+        },
+        "polarityWrong": {
+          "n": 1,
+          "of": 5,
+          "rate": 0.2
+        },
+        "casesTappedBeforeAppWouldAccept": 0
+      },
+      "silence": {
+        "casesWithoutCue": {
+          "n": 16,
+          "of": 20,
+          "rate": 0.8
+        },
+        "restsWithoutCue": {
+          "n": 190,
+          "of": 241,
+          "rate": 0.7884
+        },
+        "secondsByStatus": {
+          "uncalibrated": 903.7,
+          "ready": 237.3,
+          "short": 59
+        }
+      },
+      "scoredSeconds": 1200,
+      "faultSeconds": 1200,
+      "restShareOfTime": 0.3833,
+      "engine": {
+        "cues": 52,
+        "inRest": {
+          "n": 52,
+          "of": 52,
+          "rate": 1
+        },
+        "inRestByChance": 0.4206,
+        "nearRest": {
+          "n": 52,
+          "of": 52,
+          "rate": 1
+        },
+        "nearRestByChance": 0.5195,
+        "wrong": {
+          "fall": 0,
+          "rise": 0,
+          "top": 0
+        },
+        "wrongPerMinute": 0,
+        "restsCued": {
+          "n": 51,
+          "of": 241,
+          "rate": 0.2116
+        },
+        "wholeToneInRest": {
+          "n": 52,
+          "of": 52,
+          "rate": 1
+        },
+        "duringFault": {
+          "cues": 52,
+          "wrong": {
+            "n": 0,
+            "of": 52,
+            "rate": 0
+          },
+          "cuesPerMinute": 2.6
+        },
+        "secondsAfterRestStart": {
+          "p10": 0.5064,
+          "p50": 0.7792,
+          "p90": 0.9181
+        }
+      },
+      "fixed": {
+        "cues": 241,
+        "inRest": {
+          "n": 92,
+          "of": 241,
+          "rate": 0.3817
+        },
+        "inRestByChance": 0.3831,
+        "nearRest": {
+          "n": 114,
+          "of": 241,
+          "rate": 0.473
+        },
+        "nearRestByChance": 0.4729,
+        "wrong": {
+          "fall": 83,
+          "rise": 66,
+          "top": 0
+        },
+        "wrongPerMinute": 7.45,
+        "restsCued": {
+          "n": 91,
+          "of": 241,
+          "rate": 0.3776
+        },
+        "duringFault": {
+          "cues": 241,
+          "wrong": {
+            "n": 149,
+            "of": 241,
+            "rate": 0.6183
+          },
+          "cuesPerMinute": 12.05
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.9045,
+          "p50": -0.1333,
+          "p90": 1.8994
+        }
+      },
+      "fixedWhileReady": {
+        "cues": 48,
+        "inRest": {
+          "n": 13,
+          "of": 48,
+          "rate": 0.2708
+        },
+        "inRestByChance": 0.4205,
+        "nearRest": {
+          "n": 16,
+          "of": 48,
+          "rate": 0.3333
+        },
+        "nearRestByChance": 0.5189,
+        "wrong": {
+          "fall": 22,
+          "rise": 13,
+          "top": 0
+        },
+        "wrongPerMinute": 1.75,
+        "restsCued": {
+          "n": 13,
+          "of": 241,
+          "rate": 0.0539
+        },
+        "duringFault": {
+          "cues": 48,
+          "wrong": {
+            "n": 35,
+            "of": 48,
+            "rate": 0.7292
+          },
+          "cuesPerMinute": 2.4
+        },
+        "secondsAfterRestStart": {
+          "p10": -1.7916,
+          "p50": -0.7954,
+          "p90": 0.5519
+        }
+      }
+    }
+  }
+}

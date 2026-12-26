@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Quiet Hand</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-mode="off">
+    <header>
+      <p class="name"><img src="./mark.svg" alt="" width="36" height="36" /> Quiet Hand</p>
+      <p id="mode" class="mode">Camera off</p>
+      <button id="stop" class="stop" type="button" hidden>Stop</button>
+    </header>
+    <p id="live" class="sr-only" role="status"></p>
+
+    <main>
+      <section id="home" class="page">
+        <div class="invitation">
+        <p class="stamp">Miniature painting &nbsp; / &nbsp; Bench study 01</p>
+        <h1 tabindex="-1">One fine line between breaths</h1>
+        <p class="lead">
+          Try painting the waterline on a model boat. Can a sound help you keep the brush steady?
+        </p>
+        <p class="note">Quiet Hand uses the camera to follow chest movement. A soft tone marks the predicted pause. A ten-stroke test lets you find out whether the timing helps.</p>
+        <div class="row">
+          <button id="go-setup" class="primary" type="button" hidden>Use my camera</button>
+          <button id="go-demo" type="button">Try the demo</button>
+          <button type="button" id="film-demo" hidden>Rehearse a chart clip</button>
+        </div>
+        <p id="home-note" class="note">The demo uses simulated breathing. It can’t turn on your camera.</p>
+        <a id="source-link" href="https://github.com/kuma0128/quiet-hand#run-it" hidden>Desktop setup and source</a>
+        </div>
+        <figure class="blueprint">
+          <img src="./workbench.svg" alt="A miniature sailboat and a fine brush poised at the gold waterline" />
+          <figcaption>Five strokes near a pause. Five in motion. Can you tell them apart?</figcaption>
+        </figure>
+      </section>
+
+      <section id="setup" class="page" hidden>
+        <h1 tabindex="-1">Before the camera turns on</h1>
+        <dl class="facts">
+          <dt>What it reads</dt>
+          <dd>
+            Your chest movement and breathing rate, using Presage’s SmartSpectra SDK. It doesn’t ask the SDK for pulse,
+            expressions or face points.
+          </dd>
+          <dt>What goes online</dt>
+          <dd>
+            While the camera is on, Presage’s SDK automatically sends derived measurements, such as breathing rate, to
+            Presage, which shares them with Anthropic to generate AI insights. Neither you nor this app can currently
+            turn that off. Quiet Hand doesn’t request or show those insights. The SDK also contacts Presage for
+            sign-in, usage records and model delivery.
+          </dd>
+          <dt>What stays here</dt>
+          <dd>
+            Presage says camera video stays on this computer. Quiet Hand never records camera video or saves test results.
+            When you stop, the summary and any separate opt-in chart clip remain until you leave that screen.
+            Only an explicit Save creates a clip file. The SDK keeps a local cache.
+          </dd>
+          <dt>Retention and deletion</dt>
+          <dd>
+            Stopping ends the session. Presage stores measurements in US Insights records while the developer account
+            is active and normally deletes them within 60 days of closure. Usage logs can last 365 days.
+            Backups and legal exceptions may last longer. For access or deletion contact support@presagetech.com.
+            Finding an individual session may require the developer’s help.
+          </dd>
+          <dt>Limits</dt>
+          <dd>
+            For craft and general wellness. Not a medical device: don’t use it to diagnose, treat or monitor anything.
+            Readings and tones can be wrong. Not for surgery, weapons or other safety-critical work.
+          </dd>
+          <dt>Terms</dt>
+          <dd>
+            These Quiet Hand terms govern this app. Adults 18 or older only. The app is MIT licensed.
+            To the extent permitted by law, the developer and Presage disclaim warranties and liability for the
+            app and Presage technology. Do not reverse engineer Presage technology or use it for diagnosis or treatment.
+            See presagetech.com/legal/terms-of-service and presagetech.com/legal/privacy-policy for the SDK.
+          </dd>
+          <dt>Help</dt>
+          <dd>
+            For Quiet Hand, open an issue in the GitHub repository you got it from. Issues are public, so leave out
+            your key and anything about your health. For the SDK or your key, write to support@presagetech.com.
+          </dd>
+        </dl>
+        <form id="consent" autocomplete="off">
+          <label class="field" for="key">Presage API key</label>
+          <input id="key" type="password" required spellcheck="false" autocomplete="off" aria-describedby="key-note" />
+          <p id="key-note" class="note">
+            Kept in memory for this session only, so you enter it before every start. Get one at
+            physiology.presagetech.com.
+          </p>
+
+          <label class="field" for="minutes">Turn the camera off after</label>
+          <select id="minutes">
+            <option value="5" selected>5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="40">40 minutes</option>
+          </select>
+
+          <label class="check">
+            <input id="adult" type="checkbox" required />
+            <span>I’m 18 or older, and I’m the only person in view.</span>
+          </label>
+          <label class="check">
+            <input id="agree" type="checkbox" required />
+            <span>
+              I’ve read this notice and accept its terms. For this session, I agree to the camera reading my breathing,
+              and to Presage’s SDK sending measurements from it to Presage, which shares them with Anthropic.
+            </span>
+          </label>
+          <label class="check">
+            <input id="telemetry" type="checkbox" />
+            <span>
+              Optional: also send Presage diagnostic telemetry. Presage says it covers device and performance details,
+              not video or measured values. Leaving this off doesn’t stop the sharing described above.
+            </span>
+          </label>
+          <label class="check clip-opt" id="film-option" hidden>
+            <input id="film" type="checkbox" />
+            <span>
+              Optional local clip. After I check the timing, record 24 seconds of my breathing chart and cue indicator,
+              then stop the camera. The clip can reveal my breathing pattern. It contains no camera image, microphone,
+              desktop, typed text or key. I can review it locally. Only Save creates a file.
+            </span>
+          </label>
+          <div class="row">
+            <button class="primary" type="submit">Turn on camera</button>
+            <button id="setup-back" type="button">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <p id="film-status" hidden role="status"></p>
+      <section id="session" hidden>
+        <div class="stage">
+          <div id="p-warm" class="panel">
+            <h1 tabindex="-1">Finding your breath</h1>
+            <p id="warm-text" class="lead"></p>
+          </div>
+
+          <div id="p-cal" class="panel" hidden>
+            <h1 tabindex="-1">Tap when you feel empty</h1>
+            <p class="lead" id="tap-help"></p>
+            <button id="tap" class="tap" type="button">Empty<small>Click, or press Space</small></button>
+            <p id="cal-text" class="lead"></p>
+            <button id="skip" type="button" hidden>Skip: use the simulator’s answer</button>
+          </div>
+
+          <div id="p-check" class="panel" hidden>
+            <h1 tabindex="-1">Does the light match?</h1>
+            <p class="lead" id="check-note"></p>
+            <p class="lead" id="trial-help"></p>
+            <div class="lamp" id="trial-lamp" aria-hidden="true"></div>
+            <p class="lead" id="trial-status" role="status"></p>
+            <div class="row">
+              <button id="accept-time" class="primary" type="button" disabled>Yes, use this timing</button>
+              <button id="trial-flip" type="button">Try the other direction</button>
+              <button id="trial-retap" type="button">Tap again</button>
+            </div>
+          </div>
+
+          <div id="p-bench" class="panel" hidden>
+            <h1 tabindex="-1" class="sr-only">At the bench</h1>
+            <div id="lamp" class="lamp" aria-hidden="true"></div>
+            <p id="state" class="state"></p>
+            <p id="state-more" class="lead"></p>
+            <canvas id="trace" class="trace" role="img" aria-label="Chest movement over the last 20 seconds, with rest windows shaded"></canvas>
+            <p id="score" class="note"></p>
+            <p class="keyline"><span>Shaded area</span> estimated pause &nbsp; <span>●</span> inside &nbsp; <span>○</span> outside &nbsp; <span>◇</span> pending</p>
+            <p class="note">Don’t hold or stretch a breath to match the tone. It follows you.</p>
+            <div class="row">
+              <button id="go-proof" class="primary" type="button">Test it on me</button>
+              <button id="mute" type="button" aria-pressed="false">Mute</button>
+              <label class="volume" for="volume">Volume <input id="volume" type="range" min="0.05" max="1" step="0.05" value="0.5" /></label>
+            </div>
+            <details>
+              <summary>The tone feels off</summary>
+              <div class="row">
+                <button id="earlier" type="button">Earlier</button>
+                <button id="later" type="button">Later</button>
+                <button id="flip" type="button">It comes when I’m full</button>
+                <button id="retap" type="button">Tap my breath in again</button>
+              </div>
+            </details>
+          </div>
+
+          <div id="p-proof" class="panel" hidden>
+            <h1 tabindex="-1">Does it help you?</h1>
+            <div id="proof-run">
+              <p class="lead">
+                Press and hold the left dot. When the tone sounds and both dots light up, draw to the right dot in one
+                stroke of about a second. After each stroke the next breath checks the timing.
+                Five cues aim for a pause and five for movement. You won’t be told which.
+              </p>
+              <canvas id="strip" class="strip" aria-label="Drawing strip for the stroke test. It needs a mouse, pen or touch."></canvas>
+              <p id="proof-text" class="lead" role="status"></p>
+            </div>
+            <div id="proof-result" hidden>
+              <p id="proof-headline" class="state"></p>
+              <svg id="dots" class="dots" viewBox="0 0 600 130" role="img" aria-label="Wobble of each stroke, at rest and mid-breath"></svg>
+              <div id="proof-strokes" aria-label="Your ten strokes in order"></div>
+              <p id="proof-detail" class="lead"></p>
+              <p class="note" id="proof-missed"></p>
+              <p id="proof-demo" class="note" hidden>The breathing was simulated, so this only shows how the test works.</p>
+            </div>
+            <div class="row">
+              <button id="proof-again" type="button" hidden>Run it again</button>
+              <button id="proof-back" type="button">Back to the bench</button>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-label="Signal">
+          <div id="live-view" hidden>
+            <video id="preview" autoplay playsinline muted aria-label="Camera preview, shown only on this screen"></video>
+            <button id="hide-preview" type="button" aria-pressed="false">Hide preview</button>
+          </div>
+          <div id="demo-view" hidden>
+            <svg class="person" viewBox="0 0 200 190" role="img" aria-label="Simulated person breathing">
+              <circle cx="100" cy="48" r="30" />
+              <path id="chest" d="M28 190 C28 120 60 96 100 96 C140 96 172 120 172 190 Z" />
+            </svg>
+            <p class="note">Simulated person</p>
+          </div>
+          <p class="reading"><span id="rate">–</span> <small>breaths a minute</small></p>
+          <p id="confidence" class="note"></p>
+          <fieldset id="faults" hidden>
+            <legend>Break the demo</legend>
+            <button type="button" data-fault="">Normal</button>
+            <button type="button" data-fault="ragged">Uneven breathing</button>
+            <button type="button" data-fault="talk">Start talking</button>
+            <button type="button" data-fault="cover">Leave the picture</button>
+            <button type="button" data-fault="unplug">Unplug the camera</button>
+          </fieldset>
+        </aside>
+      </section>
+
+      <section id="recover" class="page" hidden>
+        <h1 id="recover-title" tabindex="-1"></h1>
+        <p id="recover-action" class="lead"></p>
+        <p id="recover-camera" class="note"></p>
+        <div class="row">
+          <button id="retry" class="primary" type="button"></button>
+          <button id="recover-home" type="button">Back to start</button>
+        </div>
+        <p id="recover-code" class="note"></p>
+      </section>
+
+      <section id="summary" class="page" hidden>
+        <h1 id="summary-title" tabindex="-1"></h1>
+        <p id="summary-why" class="lead"></p>
+        <ul id="summary-list" class="lead"></ul>
+        <p id="summary-note" class="note"></p>
+        <div id="film-review" hidden>
+          <h2>Review your chart clip</h2>
+          <p id="film-info"></p>
+          <video controls playsinline muted id="film-play" aria-label="Local chart recording"></video>
+          <a id="film-save">Save WebM to this computer</a>
+          <p class="note">No upload. Keep the file private unless you choose to share it. Delete any saved copies yourself. Done clears the in-app copy.</p>
+        </div>
+        <button id="summary-home" class="primary" type="button">Done</button>
+      </section>
+    </main>
+
+    <noscript>Quiet Hand needs JavaScript.</noscript>
+    <script src="./launch.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "quiet-hand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bench companion for fine handwork. It sounds a soft tone while your own breath is at rest, and stays silent when it is not sure.",
+  "type": "module",
+  "main": "main.cjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:demo": "node build.mjs --demo",
+    "start": "npm run build && electron .",
+    "demo": "npm run build:demo && electron . --demo",
+    "showcase": "npm run build && electron . --showcase",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "0.28.2"
+  }
+}

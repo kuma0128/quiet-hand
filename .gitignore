@@ -1,0 +1,5 @@
+node_modules/
+# dist/live.js contains Presage's proprietary client code. Do not commit it.
+dist/
+.env
+*.log
