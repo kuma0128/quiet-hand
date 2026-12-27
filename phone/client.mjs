@@ -14,20 +14,28 @@ let testOK=false;
 let run=null;
 const hints={
   1:'顔をカメラの中央に入れてください。',3:'顔を中央に寄せてください。',
-  4:'スマホとの距離を少し変えてください。',5:'正面から明るく照らしてください。',
-  6:'まぶしすぎるようです。光を弱めてください。',7:'胸の上まで映るよう、スマホを少し下に向けてください。',
-  10:'カメラを調整しています。',11:'ほかのカメラアプリを閉じてください。',12:'スマホを固定してください。',
+  4:'カメラとの距離を少し変えてください。',5:'正面から明るく照らしてください。',
+  6:'まぶしすぎるようです。光を弱めてください。',7:'胸の上まで映るよう、カメラを少し下に向けてください。',
+  10:'カメラを調整しています。',11:'ほかのカメラアプリを閉じてください。',12:'カメラを固定してください。',
   13:'少し離れてください。',14:'少し近づいてください。',15:'もう少し下へ移動してください。',
   16:'もう少し上へ移動してください。',17:'カメラに正面を向けてください。'
 };
 const why={
-  slow:'画像の更新が遅いため停止しました。安定したWi-Fiで、スマホの省電力モードを解除してからお試しください。',
+  slow:'画像の更新が遅いため停止しました。安定したWi-Fiで、端末の省電力モードを解除してからお試しください。',
   credit:'PC側の利用枠が不足しています。チャットでお知らせください。',
   camera:'カメラが開けません。SafariかChromeで開き、カメラを許可してください。',
   start:'PCでSmartSpectraを開始できませんでした。チャットで「開始エラー」とお知らせください。',
   consent:'ご本人が同意した場合だけ測定できます。',sdk:'SmartSpectraが停止しました。少し待ってから再度お試しください。',
   access:'このキーでは呼吸の測定が許可されていません。',key:'PC側のキーを確認する必要があります。',
-  connect:'接続できませんでした。メールのリンクをSafariかChromeで開き直してください。',
+  connect:'通信内容を確認できませんでした。最初に戻って再接続してください。（C0）',
+  before:'カメラ準備中にPCとの接続が切れました。最初に戻って再接続してください。（C1）',
+  loading:'PCでの測定準備中に接続が切れました。最初に戻って再接続してください。（C2）',
+  first:'画像の送信を始める前に接続が切れました。最初に戻って再接続してください。（C3）',
+  during:'画像の送信中に接続が切れました。最初に戻って再接続してください。（C4）',
+  decode:'PCからの応答を確認できませんでした。最初に戻って再接続してください。（C5）',
+  screen:'測定画面を更新できませんでした。ページを再読み込みしてください。（C6）',
+  packet:'PCで画像を読み取れませんでした。最初に戻って再接続してください。（C7）',
+  busy:'PC側で直前の接続を終了しています。少し待ってから「最初に戻る」を押してください。（C8）',
   frames:'画像の送信が途切れました。通信の安定した場所でお試しください。',
   time:'4分が経過したため終了しました。',crowd:'2人以上の顔を検出したため停止しました。',
   hidden:'画面を離れたため、カメラと測定を止めました。',user:'カメラと測定を止めました。',
@@ -53,8 +61,8 @@ function link(onMessage,fail) {
     key.secretKey.fill(0);box?.clear();
     if(ws.readyState<2)ws.close();
   };
-  const fault=()=>{ if(!closed){close();fail('connect')} };
-  ws.onerror=fault;ws.onclose=fault;
+  const fault=(reason='connect')=>{ if(!closed){close();fail(reason)} };
+  ws.onerror=ws.onclose=()=>fault();
   ws.onmessage=ev=>{
     if(closed)return;
     try{
@@ -65,8 +73,9 @@ function link(onMessage,fail) {
       }
       const [type,body]=box.open(bytes);
       if(type!==CONTROL)throw Error('Unknown event');
-      onMessage(decode(body));
-    }catch{fault()}
+      const message=decode(body);
+      try{onMessage(message)}catch{fault('screen')}
+    }catch{fault('decode')}
   };
   function send(type,msg){
     if(closed||!box||ws.readyState!==1)return false;
@@ -74,8 +83,16 @@ function link(onMessage,fail) {
   }
   return {close,event:m=>send(CONTROL,json(m)),room:()=>!closed&&ws.bufferedAmount<110000,frame:a=>send(FRAME,a)};
 }
-function precheck(){
-  testOK=false;enable();
+// Keep the tested link. Opening a second WebSocket after permission can
+// lose the handoff on a mobile network. No image or session starts here.
+let bridge=null,waiting=null;
+function disconnect(){
+  clearTimeout(waiting);
+  const old=bridge;bridge=null;testOK=false;
+  old?.close();
+}
+function precheck(attempt=0){
+  disconnect();enable();
   if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.WebSocket){
     tell('カメラを使うには、SafariかChromeでメールのリンクを開いてください。');return;
   }
@@ -84,16 +101,36 @@ function precheck(){
   if(!/^https:\/\/[a-z0-9-]{6,120}\.trycloudflare\.com$/.test(location.origin)){
     tell('PCで発行した本人用のリンクを開いてください。');return;
   }
-  const reject=()=>{testOK=false;enable();tell(why.connect)};
-  let timeout;
+  if(document.hidden||run)return;
+  let probe;
+  const reject=reason=>{
+    if(bridge!==probe)return;
+    if(run&&run.conn===probe){
+      const phase=!run.started?'before':!run.ready?'loading':run.sent?'during':'first';
+      return finish(reason==='connect'?phase:reason);
+    }
+    disconnect();enable();
+    if(attempt<2&&!document.hidden&&$('finish').hidden){
+      tell('PCに接続し直しています。');
+      waiting=setTimeout(()=>precheck(attempt+1),600*(attempt+1));
+    }else{
+      tell('PCに接続できません。ページを再読み込みしてください。');
+      $('relink').hidden=false;
+    }
+  };
   try {
-    const probe=link(m=>{
-      if(m.type!=='hello')return;
-      clearTimeout(timeout);probe.close();testOK=true;enable();
-      tell('PCに接続できます。キーの入力は不要です。');
+    $('relink').hidden=true;
+    probe=link(m=>{
+      if(bridge!==probe)return;
+      if(m.type==='hello'&&!testOK&&!run){
+        clearTimeout(waiting);testOK=true;attempt=0;enable();
+        tell('PCと接続しました。カメラの準備ができたら始めてください。');
+      }else if(run?.conn===probe)event(run,m);
+      else if(m.type==='error')reject(m.why);
     },reject);
-    timeout=setTimeout(()=>{probe.close();reject()},16000);
-  }catch{reject()}
+    bridge=probe;
+    waiting=setTimeout(()=>reject('connect'),16000);
+  }catch{bridge=probe;reject('connect')}
 }
 
 function dark(r,retain=false) {
@@ -111,7 +148,7 @@ function dark(r,retain=false) {
 function finish(reason) {
   const r=run;if(!r)return;
   run=null;dark(r);clearTimeout(r.wait);
-  r.conn?.close();
+  disconnect();
   $('save').hidden=$('discard').hidden=$('save-note').hidden=true;
   $('retry').hidden=false;$('retry').disabled=false;
   say('result',reason==='saved'?'PCに保存しました':'測定を終了しました');
@@ -130,10 +167,7 @@ function review(r) {
 }
 function event(r,msg){
   if(run!==r)return;
-  if(msg.type==='hello'){
-    if(r.ending)return;
-    r.conn.event({type:'begin',adult:true,agree:true,record:r.record});
-  }else if(msg.type==='ready'&&!r.ending){
+  if(msg.type==='ready'&&r.started&&!r.ready&&!r.ending){
     clearTimeout(r.wait);r.ready=true;
     r.interval=setInterval(()=>frame(r),32);
     r.drawTimer=setInterval(()=>step(r),50);
@@ -171,7 +205,8 @@ async function frame(r) {
     const payload=new Uint8Array(jpeg.length+8);
     new DataView(payload.buffer).setFloat64(0,mark);
     payload.set(jpeg,8);
-    r.conn.frame(payload);payload.fill(0);
+    if(r.conn.frame(payload))r.sent=true;
+    payload.fill(0);
   }catch{if(run===r&&!r.ending)finish('frames')}
   finally{r.encoding=false}
 }
@@ -243,16 +278,18 @@ function step(r){
 }
 async function begin(ev){
   ev.preventDefault();
-  if(run||!testOK||!$('adult').checked||!$('agree').checked||document.hidden)return;
+  if(run||!testOK||!bridge||!$('adult').checked||!$('agree').checked||document.hidden)return;
   const r={engine:new QuietEngine(),record:$('record').checked,phase:'warm',warn:'',lit:0,lastTime:-1,offAt:now()+240};
-  run=r;form.reset();enable();tone.wake();
+  r.conn=bridge;run=r;form.reset();enable();tone.wake();
   for(const id of ['tap','again','confirm','flip'])$(id).hidden=true;
   for(const id of ['count','progress'])say(id,'');
-  say('stage','カメラの準備中');say('guide','スマホを固定し、顔と胸の上部を映します。');
+  say('stage','カメラの準備中');say('guide','カメラを固定し、顔と胸の上部を映します。');
   tell('マイクは使いません。');show('session');
   r.timer=setTimeout(()=>{if(run===r)finish('time')},240000);
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:854},frameRate:{ideal:30,max:30}}});
+    const wide=window.matchMedia?.('(min-width: 760px)')?.matches;
+    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},
+      width:{ideal:wide?1280:640},height:{ideal:wide?720:854},frameRate:{ideal:30,max:30}}});
     if(run!==r||r.ending){stream.getTracks().forEach(t=>t.stop());return}
     r.stream=stream;
     for(const t of stream.getTracks())t.onended=()=>{if(run===r&&!r.ending)finish('camera')};
@@ -262,21 +299,26 @@ async function begin(ev){
     r.frame=document.createElement('canvas');r.frame.width=480;r.frame.height=640;
     tell('測定中はこの画面を開いたままにしてください。');say('stage','PCに接続中');
     r.wait=setTimeout(()=>{if(run===r)finish('start')},47000);
-    r.conn=link(msg=>event(r,msg),reason=>{if(run===r)finish(reason)});
+    r.started=true;
+    if(!r.conn.event({type:'begin',adult:true,agree:true,record:r.record})&&run===r)finish('before');
   }catch{if(run===r)finish('camera')}
 }
 form.addEventListener('change',enable);
 form.addEventListener('submit',begin);
 $('stop').onclick=()=>finish('user');
 $('retry').onclick=()=>{reset();precheck()};
+$('relink').onclick=()=>{if(!run)precheck()};
 $('tap').onclick=()=>{if(run?.phase==='taps'&&run.engine.addTap(now()))run.warn=''};
 $('again').onclick=()=>{if(!run||run.zero)return;run.engine.recalibrate();run.phase='taps';run.lit=0;run.flash=false;run.warn=''};
 $('flip').onclick=()=>{if(run?.phase==='check'){run.engine.flip();run.lit=0;run.flash=false}};
 $('confirm').onclick=()=>{if(run?.phase==='check'&&run.flash){tone.wake();run.phase='live';run.lit=0}};
 $('save').onclick=()=>{if(!run?.canSave)return;$('save').disabled=true;if(!run.conn.event({type:'save',confirmed:true}))finish('write')};
 $('discard').onclick=()=>finish('discarded');
-const hide=()=>{if(run)finish('hidden')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+const hide=()=>{if(run)finish('hidden');else{disconnect();enable()}};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hide();
+  else if(!run&&!$('setup').hidden&&!bridge)precheck();
+});
 window.addEventListener('pagehide',hide);
 window.addEventListener('pageshow',e=>{if(e.persisted){reset();precheck()}});
 reset();precheck();

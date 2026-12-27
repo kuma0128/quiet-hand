@@ -6,7 +6,7 @@ Imagine bringing a brush to the waterline of a model boat. You want to hear the 
 
 **Does that moment actually suit you?** Try ten short strokes. The app shuffles five cues near a predicted pause and five during movement. It hides the assignment, checks each cue against the next breath and shows the traces side by side. A result can favor either group or be too close to call.
 
-The hosted version runs a simulation. Live measurements use the [Presage SmartSpectra Node SDK](https://github.com/Presage-Security/SmartSpectra/tree/main/nodejs) on a computer. Start with the simulation if you want to avoid sharing measurements. For a Windows PC without a webcam, the [optional phone companion](phone/README.md) streams images from your own phone to that PC for the cue demonstration.
+The hosted version runs a simulation. Live measurements use the [Presage SmartSpectra Node SDK](https://github.com/Presage-Security/SmartSpectra/tree/main/nodejs) on a computer. Start with the simulation if you want to avoid sharing measurements. For a Windows PC without a webcam, the [optional browser companion](phone/README.md) streams images from a second device, such as a Mac or phone, to that PC for the cue demonstration.
 
 ## Run it
 
@@ -41,7 +41,7 @@ For live use, close the demo and run `npm start`. You need a [Presage developer 
 
 ## Consent and data handling
 
-These instructions describe the desktop camera. The optional [phone companion](phone/README.md#before-using-a-camera) has an extra data path and separate consent. It sends encrypted frames through an email-restricted Cloudflare test tunnel to the paired Windows PC. The PC runs the same SDK. The phone never receives a developer key.
+These instructions describe the desktop camera. The optional [browser companion](phone/README.md#before-using-a-camera) has an extra data path and separate consent. It sends encrypted frames through an email-restricted Cloudflare test tunnel to the paired Windows PC. The PC runs the same SDK. The browser never receives a developer key.
 
 **Live use sends derived measurements to Presage and onward to Anthropic for AI Insights.** The [Presage SDK privacy policy](https://presagetech.com/legal/privacy-policy/#b) explains that Presage also receives session identifiers and request metadata. Quiet Hand supplies no prompt, requests no AI advice and displays none. Turning off diagnostic telemetry does not switch off this processing.
 
@@ -56,7 +56,7 @@ Only `npm run showcase` adds a desktop recording option. Rehearse with **Rehears
 
 The WebM contains the trace, cue indicator, elapsed time and cue counts. It excludes camera video, microphone, desktop, typed text and key. **It still reveals a breathing pattern.** Review privately. Only **Save WebM to this computer** writes a file. The app never uploads it. Delete saved copies yourself. Recording controls are absent from normal desktop launches and the public simulator.
 
-### Optional phone capture
+### Optional browser capture
 
 On Windows, the [private bridge](phone/README.md) can save a 24-second chart after a separate opt-in and save decision. It writes normalized heights and cue times to a local JSON file, which can reveal a breathing pattern. No video or microphone recording is made. This version demonstrates the live cue only. Try the desktop app or simulator for the ten-stroke experiment.
 

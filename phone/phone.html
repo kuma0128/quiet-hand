@@ -47,6 +47,7 @@
     </header>
 
     <main>
+      <button id="relink" class="button button-line" type="button" hidden>PCに再接続する</button>
       <noscript>
         <p class="noscript">このページを使うには、ブラウザのJavaScriptを有効にしてください。</p>
       </noscript>
@@ -56,7 +57,7 @@
         <h2 id="setup-title">いつもの呼吸を、波形で見る</h2>
 
         <ol class="steps" role="list">
-          <li>スマホを動かないように置き、顔と胸の上部を前面カメラに映します。</li>
+          <li>カメラを固定し、顔と胸の上部を画面の中央に映します。</li>
           <li>ふだんどおりに呼吸し、息を吐き終えるたびにボタンを押します。これを4回行います。</li>
           <li>表示のタイミングが自分の呼吸と合うか確かめます。合わなければ4回やり直せます。</li>
         </ol>
@@ -69,7 +70,7 @@
         <form id="form" autocomplete="off">
           <div class="plate">
             <h3>同意の前にお読みください</h3>
-            <p>顔と胸の上部が映る<strong>カメラ画像</strong>は、スマホで暗号化し、Cloudflareを通して、ペアリングしたPCに送ります。音声は扱いません。</p>
+            <p>顔と胸の上部が映る<strong>カメラ画像</strong>は、この端末で暗号化し、Cloudflareを通して、ペアリングしたPCに送ります。音声は扱いません。</p>
             <p>測定値は、PCで動くPresageのSDKから<strong>米国のPresageへ自動で送られ、Anthropicにも共有</strong>されます。</p>
             <p>医療の目的には使えません。</p>
           </div>
@@ -78,9 +79,9 @@
             <details>
               <summary>画像とキーの扱い</summary>
               <div class="more-body">
-                <p>前面カメラの画像には、顔と胸の上部が映ります。映像はスマホで暗号化され、Cloudflareを経由し、ペアリングしたPCで復号されます。</p>
+                <p>カメラの画像には、顔と胸の上部が映ります。映像はこの端末で暗号化され、Cloudflareを経由し、ペアリングしたPCで復号されます。</p>
                 <p>画像の処理はPCのメモリ上だけで行い、Presage SmartSpectra Node SDKを使います。音声は扱いません。</p>
-                <p>PCはカメラ画像を保存しません。開発者キーはPCに暗号化して保管し、スマホには送りません。ただし、SDKがPC内にキャッシュを残すことがあります。</p>
+                <p>PCはカメラ画像を保存しません。開発者キーはPCに暗号化して保管し、この端末には送りません。ただし、SDKがPC内にキャッシュを残すことがあります。</p>
                 <p>この接続は今回の確認専用です。Cloudflareがメール認証と通信の中継を行います。通信相手と通信量は中継サービスにも分かります。</p>
               </div>
             </details>
@@ -138,7 +139,7 @@
           </fieldset>
 
           <button id="start" class="button button-primary" type="submit" disabled>測定を始める</button>
-          <p class="after-start">始めると前面カメラを使います。測定は最長4分で、途中でいつでも停止できます。</p>
+          <p class="after-start">始めるとカメラを使います。測定は最長4分で、途中でいつでも停止できます。</p>
         </form>
       </section>
 
@@ -151,7 +152,7 @@
 
         <div class="live">
           <div class="preview">
-            <video id="video" autoplay playsinline muted disablepictureinpicture aria-label="前面カメラの映像"></video>
+            <video id="video" autoplay playsinline muted disablepictureinpicture aria-label="測定に使うカメラ映像"></video>
           </div>
           <div class="live-text">
             <p id="guide" class="guide" aria-live="polite">顔と胸の上部が映るようにしてください。</p>
@@ -186,7 +187,7 @@
 
         <div id="save-note" class="plate">
           <h3>波形の保存について</h3>
-          <p>保存先はスマホではなく、<strong>ペアリングしたPC</strong>です。</p>
+          <p>波形は<strong>ペアリングしたPC</strong>に保存します。</p>
           <p>保存した波形からは、呼吸のパターンが読み取れます。保存しても、公開を許可したことにはなりません。自動で公開されることもありません。</p>
         </div>
 
