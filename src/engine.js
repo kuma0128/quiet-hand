@@ -58,6 +58,8 @@ export class QuietEngine {
       this.lastGood = wall;
       const { found, gap } = this.tracker.push(s.t, s.v);
       if (gap > 0) {
+        // Taps from a previous trace segment cannot calibrate a new one.
+        if (!this.cal) this.clearTaps();
         this.windows = [];
         this.stats = null;
       }

@@ -1,0 +1,7 @@
+node_modules/
+phone.js
+.pair/
+*.clixml
+*.log
+Quiet-Hand-*.json
+.env*

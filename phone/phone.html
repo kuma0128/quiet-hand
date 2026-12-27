@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3eee3">
+  <title>Quiet Hand</title>
+  <link rel="stylesheet" href="./phone.css">
+  <script src="./phone.js" defer></script>
+</head>
+<body>
+  <div class="page">
+
+    <header class="masthead">
+      <div class="masthead-line">
+        <h1 lang="en">Quiet Hand</h1>
+
+        <!-- 4回の呼吸と、吐き終わりの印。左から右へ一度だけ描かれる -->
+        <svg class="motif" viewBox="0 0 480 90" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="motif-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
+              <stop offset="0" stop-color="#0f4c4f" stop-opacity="0.22"/>
+              <stop offset="0.45" stop-color="#0f4c4f" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#0f4c4f"/>
+            </linearGradient>
+          </defs>
+          <g class="motif-ticks" fill="none">
+            <path stroke-width="6" stroke-dasharray="1 9" d="M0 77H480"/>
+            <path stroke-width="12" stroke-dasharray="1 49" d="M0 80H480"/>
+          </g>
+          <g class="motif-drops" fill="none">
+            <path d="M116 60V74M236 61V74M350 59V74M470 60V74"/>
+          </g>
+          <path class="motif-trace" pathLength="1" fill="none" stroke="url(#motif-ink)"
+            d="M0 60C18 60 26 24 44 24C64 24 72 60 116 60C134 60 142 17 160 17C181 17 190 61 236 61C254 61 261 22 278 22C298 22 307 59 350 59C369 59 378 19 396 19C416 19 426 60 470 60"/>
+          <circle class="motif-mark motif-mark-1" cx="116" cy="60" r="3.2"/>
+          <circle class="motif-mark motif-mark-2" cx="236" cy="61" r="3.2"/>
+          <circle class="motif-mark motif-mark-3" cx="350" cy="59" r="3.2"/>
+          <circle class="motif-mark motif-mark-4" cx="470" cy="60" r="4.6"/>
+        </svg>
+      </div>
+
+      <p id="notice" class="notice" role="status" aria-live="polite">接続の確認中です。計測にはPCで発行した専用リンクが必要です。</p>
+    </header>
+
+    <main>
+      <noscript>
+        <p class="noscript">このページを使うには、ブラウザのJavaScriptを有効にしてください。</p>
+      </noscript>
+
+      <!-- 準備 -->
+      <section id="setup" class="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">いつもの呼吸を、波形で見る</h2>
+
+        <ol class="steps" role="list">
+          <li>スマホを動かないように置き、顔と胸の上部を前面カメラに映します。</li>
+          <li>ふだんどおりに呼吸し、息を吐き終えるたびにボタンを押します。これを4回行います。</li>
+          <li>表示のタイミングが自分の呼吸と合うか確かめます。合わなければ4回やり直せます。</li>
+        </ol>
+
+        <p class="natural">
+          <strong>呼吸は自然なままで</strong>
+          息を止めたり、無理に吸ったり吐いたりしないでください。苦しさを感じたら、すぐに停止してください。
+        </p>
+
+        <form id="form" autocomplete="off">
+          <div class="plate">
+            <h3>同意の前にお読みください</h3>
+            <p>顔と胸の上部が映る<strong>カメラ画像</strong>は、スマホで暗号化し、Cloudflareを通して、ペアリングしたPCに送ります。音声は扱いません。</p>
+            <p>測定値は、PCで動くPresageのSDKから<strong>米国のPresageへ自動で送られ、Anthropicにも共有</strong>されます。</p>
+            <p>医療の目的には使えません。</p>
+          </div>
+
+          <div class="more">
+            <details>
+              <summary>画像とキーの扱い</summary>
+              <div class="more-body">
+                <p>前面カメラの画像には、顔と胸の上部が映ります。映像はスマホで暗号化され、Cloudflareを経由し、ペアリングしたPCで復号されます。</p>
+                <p>画像の処理はPCのメモリ上だけで行い、Presage SmartSpectra Node SDKを使います。音声は扱いません。</p>
+                <p>PCはカメラ画像を保存しません。開発者キーはPCに暗号化して保管し、スマホには送りません。ただし、SDKがPC内にキャッシュを残すことがあります。</p>
+                <p>この接続は今回の確認専用です。Cloudflareがメール認証と通信の中継を行います。通信相手と通信量は中継サービスにも分かります。</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>外部への送信と保存期間</summary>
+              <div class="more-body">
+                <p>SDKに求める測定は、胸の動きから見た呼吸と、呼吸数だけです。</p>
+                <p>SDKは、算出した測定値を米国のPresageへ自動で送信します。測定値は、Insights機能のためAnthropicにも共有されます。このアプリはプロンプトを送りません。診断用の通信を切っても、測定値の送信と共有は止まりません。</p>
+                <h4>Presageでの保存期間</h4>
+                <dl class="terms">
+                  <div><dt>Insights</dt><dd>アカウントがある間と、その後最長60日</dd></div>
+                  <div><dt>通常のログ</dt><dd>最長365日</dd></div>
+                  <div><dt>セキュリティの記録</dt><dd>最長7年</dd></div>
+                </dl>
+                <p>これには例外があります。個人を識別できないようにした集計は、その後も残ることがあります。</p>
+                <ul class="links" role="list">
+                  <li><a class="link" href="https://presagetech.com/legal/privacy-policy/#b" target="_blank" rel="noopener noreferrer">Presageのプライバシーポリシー<span class="sr-only">、別のタブで開きます</span></a></li>
+                  <li><a class="link" href="https://presagetech.com/legal/terms-of-service/" target="_blank" rel="noopener noreferrer">Presageの利用規約<span class="sr-only">、別のタブで開きます</span></a></li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>測定時間とQuiet Handの利用条件</summary>
+              <div class="more-body">
+                <p>1回の測定は最長4分です。ほかのアプリに切り替えたり、画面が消えたりすると停止します。</p>
+                <p>測定すると、キーに対応するプランの利用量を消費します。</p>
+                <p>このアプリにはQuiet Handの利用条件が適用されます。18歳以上の方ご本人だけが使えます。診断や治療には使えません。</p>
+                <p>Presageの技術について、法令で認められる範囲で開発者とPresageは保証や責任を負いません。法令で認められる場合を除き、Presageの技術のリバースエンジニアリングを禁じます。</p>
+                <p>アプリに関するお問い合わせは<a class="link" href="https://github.com/kuma0128/quiet-hand/issues" target="_blank" rel="noopener noreferrer">Quiet Handの開発者</a>へ。公開の場に測定値や個人情報を書かないでください。</p>
+              </div>
+            </details>
+          </div>
+
+          <fieldset class="checks">
+            <legend>始める前の確認</legend>
+
+            <label class="check" for="adult">
+              <input id="adult" type="checkbox" required>
+              <span class="check-text"><span class="tag">必須</span> 映るのは18歳以上の大人1人だけで、私はその本人です</span>
+            </label>
+
+            <label class="check" for="agree">
+              <input id="agree" type="checkbox" required>
+              <span class="check-text"><span class="tag">必須</span> カメラの使用、上記のデータの扱いとQuiet Handの利用条件に同意します</span>
+            </label>
+
+            <label class="check" for="record">
+              <input id="record" type="checkbox" aria-describedby="record-help">
+              <span class="check-text"><span class="tag tag-optional">任意</span> 確認後、24秒の波形をPCのメモリに残す
+                <span id="record-help" class="check-help">提出用の記録にはこの選択が必要です。顔・音声・キーは含みません。測定後も「保存」を押すまでファイルには残しません。</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <button id="start" class="button button-primary" type="submit" disabled>測定を始める</button>
+          <p class="after-start">始めると前面カメラを使います。測定は最長4分で、途中でいつでも停止できます。</p>
+        </form>
+      </section>
+
+      <!-- 測定中 -->
+      <section id="session" class="session" aria-labelledby="stage" hidden>
+        <div class="session-top">
+          <h2 id="stage" tabindex="-1" aria-live="polite">準備しています</h2>
+          <span id="lamp" class="lamp" aria-hidden="true"></span>
+        </div>
+
+        <div class="live">
+          <div class="preview">
+            <video id="video" autoplay playsinline muted disablepictureinpicture aria-label="前面カメラの映像"></video>
+          </div>
+          <div class="live-text">
+            <p id="guide" class="guide" aria-live="polite">顔と胸の上部が映るようにしてください。</p>
+            <p class="calm">息は止めず、自然なままで</p>
+          </div>
+        </div>
+
+        <div class="trace-frame">
+          <canvas id="trace" width="640" height="240" role="img" aria-label="呼吸の動きを表す波形"></canvas>
+        </div>
+
+        <div class="readout">
+          <div id="count" class="count"></div>
+          <div id="progress" class="progress"></div>
+        </div>
+
+        <div class="dock">
+          <div class="actions">
+            <button id="tap" class="button button-primary button-tap" type="button" hidden>息を吐き終えた</button>
+            <button id="confirm" class="button button-primary button-confirm" type="button" hidden>タイミングが合う</button>
+            <button id="flip" class="button button-line" type="button" hidden>光るタイミングを反転</button>
+            <button id="again" class="button button-line" type="button" hidden>4回やり直す</button>
+          </div>
+          <button id="stop" class="button button-stop" type="button">停止する</button>
+        </div>
+      </section>
+
+      <!-- 終了 -->
+      <section id="finish" class="finish" aria-labelledby="result" hidden>
+        <h2 id="result" tabindex="-1">測定を終了しました</h2>
+        <p id="details" class="message" aria-live="polite"></p>
+
+        <div id="save-note" class="plate">
+          <h3>波形の保存について</h3>
+          <p>保存先はスマホではなく、<strong>ペアリングしたPC</strong>です。</p>
+          <p>保存した波形からは、呼吸のパターンが読み取れます。保存しても、公開を許可したことにはなりません。自動で公開されることもありません。</p>
+        </div>
+
+        <div class="finish-actions">
+          <button id="save" class="button button-primary" type="button" aria-describedby="save-note" hidden>ペアリングしたPCに波形を保存</button>
+          <button id="discard" class="button button-line" type="button" hidden>保存せず破棄</button>
+          <button id="retry" class="button button-quiet" type="button">最初に戻る</button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

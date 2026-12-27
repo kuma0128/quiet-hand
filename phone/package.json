@@ -1,0 +1,20 @@
+{
+  "name": "quiet-hand-mobile-bridge",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-user camera bridge for a private Quiet Hand rehearsal",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "node bundle.mjs",
+    "start": "node host.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "tweetnacl": "1.0.3",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "cf": "1.4.0"
+  }
+}
